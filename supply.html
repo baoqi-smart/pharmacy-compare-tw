@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f3b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>供貨核對｜藥價透視</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#123532;--deep:#123f3b;--accent:#096856;--border:#d3e0da;--muted:#4e6963;--pale:#ddf5e9;--mint:#b2f0cb;--amber:#844419}
+body{margin:0;font:15px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#f0f5f2;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1120px;padding:0 24px;margin:auto}
+header,.flex,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.flex{justify-content:space-between}
+header{min-height:72px;border-bottom:1px solid var(--border)}
+.brand{font-size:20px;font-weight:750;display:flex;align-items:center;gap:10px}
+.icon{width:32px;height:32px;background:var(--deep);border-radius:10px;display:grid;place-items:center}
+.icon:before{content:'';width:8px;height:20px;border:2px solid var(--mint);border-radius:10px;background:linear-gradient(var(--mint) 50%,transparent 50%);transform:rotate(45deg)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,34px)}h2{font-size:19px}h3{font-size:16px}
+small,.muted,footer{color:var(--muted);font-size:13px}
+.intro{margin:24px 0 18px}.intro p{color:var(--muted);margin-top:3px}
+button,input,textarea{font:inherit;color:inherit}button{background:white;border:1px solid var(--border);border-radius:10px;min-height:42px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
+button:hover{background:var(--pale)}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover{background:var(--deep)}
+textarea,input[type=date]{width:100%;padding:9px;border-radius:9px;border:1px solid #bdcfc7;background:white;min-width:0}
+textarea{font:14px/1.65 ui-monospace,Consolas,monospace;display:block;white-space:pre;resize:vertical;min-height:135px;margin:8px 0;overflow:auto;tab-size:3}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}
+:focus-visible{outline:3px solid #4eaa91;outline-offset:3px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;margin-bottom:16px;padding:21px;min-width:0}
+.pill{padding:4px 10px;border-radius:8px;background:#ffefd9;color:var(--amber);font-size:13px;font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:16px;background:var(--deep);padding:20px 12px;margin-bottom:15px;color:white}
+.stats div{padding:0 20px;border-left:1px solid #ffffff38}.stats div:first-child{border:0}
+.stats strong{display:block;font-size:32px;line-height:1.25;color:var(--mint)}
+.stats span{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid>div{min-width:0}.grid label{font-weight:650}
+details{padding:11px 0 15px;border-top:1px solid var(--border);margin-top:14px}
+summary{font-weight:650;cursor:pointer;padding:4px 0}details p{margin:6px 0;color:var(--muted);font-size:14px}
+#map{min-height:90px}
+.check{display:flex;align-items:center;gap:7px;font-size:14px}
+#checkBar{padding-top:13px;border-top:1px solid var(--border)}
+#message{color:var(--amber);font-size:14px;font-weight:600}
+#summary{margin:10px 0;color:var(--muted);font-size:14px}
+.review{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.25fr);gap:14px;padding:15px 0;border-top:1px solid var(--border);align-items:start;overflow-wrap:anywhere}
+.review p{font-size:14px}.review .ref{font-weight:650;font-size:15px}.review .code{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted)}
+.review .finding{font-weight:700;color:var(--amber)}.review.ok .finding{color:var(--accent)}
+.review .follow{color:var(--muted);font-size:14px}
+.guard{background:#e0f0e8;color:#1f4e42;font-size:14px;line-height:1.7;padding:14px 17px;border-radius:12px;margin:0 0 16px}
+footer{padding-bottom:24px} [hidden]{display:none!important}
+@media(max-width:720px){main,header,footer{padding-left:14px;padding-right:14px}header{min-height:62px}.intro{margin:16px 0}.intro .actions{margin-top:4px}.grid,.review{grid-template-columns:1fr}.review{gap:5px}.card{padding:15px}.stats{padding:15px 5px}.stats div{padding:0 10px}.stats span{font-size:13px}.stats strong{font-size:26px}.actions{gap:7px}button{padding:8px 11px}textarea{font-size:16px}#checkBar .actions button{flex:1}#checkBar .actions{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="brand"><i class="icon" aria-hidden="true"></i>藥價透視</div><span class="muted">供應商專用 · 離線試作</span></header>
+<main>
+  <div class="flex intro">
+    <div><h1>供貨核對</h1><p>將匿名觀察逐筆對回自己的出貨帳，找出需要補查的資料。</p></div>
+    <div class="actions"><button id="demo">還原虛構範例</button><button id="clear">清空資料</button></div>
+  </div>
+  <p class="guard"><strong>只做供貨紀錄核對。</strong>限使用你有權處理的自有帳冊和匿名觀察，請勿貼入店名、人名、地址、發票號碼、處方、消費者資訊或售價。頁面不連網、不儲存、不通知任何人。不得用於限制轉售價格、建立黑名單或自動停供。</p>
+  <div class="stats" aria-live="polite">
+    <div><span>觀察筆數</span><strong id="count">—</strong></div>
+    <div><span>可對到出貨</span><strong id="matched">—</strong></div>
+    <div><span>待人工複核</span><strong id="pending">—</strong></div>
+  </div>
+  <section class="card">
+    <div class="flex"><h2>核對資料</h2><span class="pill" id="source">虛構範例</span></div>
+    <p class="muted" style="margin:6px 0 14px">每列一筆，可從試算表貼上 Tab 分隔資料或逗號分隔的 CSV。各表可含以下標題，空白批號可省略。每表最多 1,000 筆。</p>
+    <div class="grid">
+      <div><label for="ship">自有出貨帳</label><p class="muted">出貨日,收貨代碼,GTIN,批號</p><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="ship" rows="6" maxlength="150000" placeholder="2026-12-01,S01,0200000000011,A01"></textarea><small>收貨對象用門市 S 或授權批發商 W 的代碼。</small></div>
+      <div><label for="obs">匿名觀察</label><p class="muted">觀察日,據點代碼,GTIN,類型,批號</p><textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="obs" rows="6" maxlength="150000" placeholder="2026-12-08,O01,0200000000011,上架,A01"></textarea><small>類型填「上架」或「已購」。看到商品不代表成交，已購也無法證明進貨來源。</small></div>
+    </div>
+    <details id="mapping" open>
+      <summary>門市對照與授權批發商</summary>
+      <p>同店的不同代碼各列一行。授權批發商可留空，多家用 | 分隔。只填在核對期間內經確認有效的通路，若授權曾變更，請分期核對。</p>
+      <label for="map" class="muted">據點代碼,門市代碼,授權批發商</label>
+      <textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="map" rows="3" maxlength="150000" placeholder="O01,S01,W01|W02"></textarea>
+      <p>據點代碼用 O 或 S 開頭，門市用 S，批發商用 W，後接 1 至 8 位數字。沒有對照的據點會列入待查。GTIN 請保留前導零，支援 8、12、13、14 碼含檢查碼。批號限英數字及 . / _ -，區分大小寫。</p>
+    </details>
+    <div class="flex" id="checkBar">
+      <label class="check"><input id="history" type="checkbox">自有出貨帳已涵蓋觀察期間與可能的舊庫存</label>
+      <div class="actions"><button id="run" class="primary">重新核對</button></div>
+    </div>
+    <p id="message" role="alert"></p>
+  </section>
+  <section class="card">
+    <div class="flex"><h2>逐筆結果</h2><div class="actions"><label class="check"><input id="filter" type="checkbox">只看待查</label><button id="download" disabled>匯出待查 CSV</button></div></div>
+    <p id="summary" role="status"></p>
+    <div id="results"></div>
+    <p class="muted">CSV 僅含觀察行號、類型、待查原因、下一步與限制說明，省略代碼、批號、日期及原始文字。行號對應本次貼上的行次，含標題與空白行。</p>
+  </section>
+  <p class="guard">這裡只比對門市、品項、批號和日期。相符無法證明單件商品來源，不符也無法證明違約、偽品或未授權銷售。轉售、調貨、退換貨與舊庫存都可能造成差異。請由有權人員回查單據及授權期間，勿依此認定責任。</p>
+</main>
+<footer>寶淇智慧科技 · 藥價透視 · AGPL-3.0-only · <a href="https://github.com/baoqi-smart/pharmacy-compare-tw/blob/main/supply.html" rel="noreferrer">原始碼</a></footer>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const labels={ship:'自有出貨帳',obs:'匿名觀察',map:'門市對照'};
+const headers={ship:'出貨日,收貨代碼,GTIN,批號',obs:'觀察日,據點代碼,GTIN,類型,批號',map:'據點代碼,門市代碼,授權批發商'};
+const example={
+  ship:'2026-11-25,S01,0200000000011,A01\n2026-11-29,W01,0200000000028,B01\n2026-12-10,S02,0200000000011,A01\n2026-11-20,S03,0200000000011,A02\n2026-11-15,S04,0200000000011\n2026-11-15,S05,0200000000042,D01',
+  obs:'2026-12-05,O01,0200000000011,已購,A01\n2026-12-05,O02,0200000000028,上架,B01\n2026-12-05,O02,0200000000011,已購,A01\n2026-12-05,O03,0200000000011,上架,A01\n2026-12-05,O04,0200000000011,已購,A01\n2026-12-05,O05,0200000000035,上架,C01\n2026-12-05,O06,0200000000011,上架,A01\n2026-12-05,O01,0200000000011,上架',
+  map:'O01,S01\nO02,S02,W01|W02\nO03,S03\nO04,S04\nO05,S05'
+};
+let output=[],dirty=false;
+function parse(id){
+  const raw=$(id).value.replace(/^\uFEFF/,'');
+  if(raw.length>150000)throw Error(labels[id]+'超過 150,000 字，請分批。');
+  const records=[];
+  const head=headers[id].split(',');
+  let started=false;
+  raw.split(/\r\n?|\n/).forEach((s,index)=>{
+    if(!s.trim())return;
+    const line=index+1;
+    const bad=msg=>{throw Error(labels[id]+'第 '+line+' 行：'+msg)};
+    const fields=s.split(s.includes('\t')?'\t':',').map(x=>x.trim().replace(/^"([^"]*)"$/,'$1').trim());
+    if(!started&&fields.length>=head.length-1&&fields.length<=head.length&&fields.every((x,i)=>x===head[i])){started=true;return}
+    started=true;
+    if(records.length>=1000)bad('超過 1,000 筆，請分批。');
+    if(fields.length<head.length-1||fields.length>head.length)bad('欄數不符，請比照欄位順序貼上，勿加入其他欄位。');
+    if(id==='map'){
+      const [site,store,list='']=fields;
+      const channels=list?list.split('|').map(x=>x.trim()):[];
+      if(!/^[OS]\d{1,8}$/.test(site)||!/^S\d{1,8}$/.test(store)||channels.length>20||channels.some(x=>!/^W\d{1,8}$/.test(x)))bad('請核對據點、門市與批發商代碼；最多 20 家批發商。');
+      records.push({site,store,channels,line});return;
+    }
+    const [date,code,gtin]=fields;
+    const lot=fields[head.length-1]||'';
+    if(!/^[1-9]\d{3}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)bad('日期請用有效的 YYYY-MM-DD。');
+    if(!(id==='ship'?/^[SW]\d{1,8}$/:/^[OS]\d{1,8}$/).test(code))bad('僅接受指定格式的匿名代碼。');
+    if(!/^(?:\d{8}|\d{12,14})$/.test(gtin)||/^0+$/.test(gtin)||[...gtin].reverse().reduce((n,x,i)=>n+Number(x)*(i%2?3:1),0)%10)bad('GTIN 長度或檢查碼有誤，請確認前導零。');
+    if(lot&&!/^[A-Za-z0-9][A-Za-z0-9._/-]{0,29}$/.test(lot))bad('批號格式有誤，請勿輸入個人資訊。');
+    const type=id==='obs'?fields[3]:'';
+    if(id==='obs'&&!['上架','已購'].includes(type))bad('類型只能填上架或已購。');
+    records.push({date,code,gtin,key:gtin.padStart(14,'0'),type,lot,line});
+  });
+  return records;
+}
+function checks(ship,obs,map,complete){
+  const sites=new Map(),suppliers=new Map(),routes=new Map();
+  for(const row of map){
+    if(sites.has(row.site))throw Error('門市對照第 '+row.line+' 行：據點代碼重複，請合併或修正對照。');
+    sites.set(row.site,row.store);
+    if(!suppliers.has(row.store))suppliers.set(row.store,new Set());
+    row.channels.forEach(k=>suppliers.get(row.store).add(k));
+  }
+  for(const r of ship){
+    if(!routes.has(r.code))routes.set(r.code,[]);
+    routes.get(r.code).push(r);
+  }
+  return obs.map(o=>{
+    const store=sites.get(o.code);
+    const result=(reason,action,ok=false)=>({o,store,reason,action,ok});
+    if(!store)return result('據點尚未對照','確認門市代碼及更名、搬遷紀錄。');
+    const direct=routes.get(store)||[];
+    const same=direct.filter(r=>r.key===o.key);
+    const prior=same.filter(r=>r.date<=o.date);
+    const match=o.lot&&prior.find(r=>r.lot===o.lot&&r.date<o.date);
+    if(match)return result('有同批出貨紀錄','可對到先前的門市出貨；個別商品來源仍須另查。',true);
+    const channels=[...suppliers.get(store)];
+    const via=channels.some(code=>(routes.get(code)||[]).some(r=>r.key===o.key&&r.date<=o.date&&(!o.lot||!r.lot||r.lot===o.lot)));
+    let reason,action;
+    if(o.lot&&prior.some(r=>r.lot===o.lot)){reason='同日先後未明';action='請比對出貨與實際收貨時間。'}
+    else if(prior.length&&(!o.lot||prior.some(r=>!r.lot))){reason='品項相符，批號不足';action='補查外盒或出貨批號，勿以相同條碼推定同批。'}
+    else if(via){reason='可能經授權批發商';action='僅查到上游出貨，請查該批下游配銷與到貨紀錄。'}
+    else if(same.some(r=>r.date>o.date&&(!o.lot||!r.lot||r.lot===o.lot))){reason='可比出貨晚於觀察日';action='請核對日期、前期庫存及調撥單。'}
+    else if(prior.length){reason='現有批號未對上';action='請核對批號抄錄、退換貨與其他批次。'}
+    else if(same.length){reason='出貨日期與批號待查';action='核對先前各批的實際收貨日期。'}
+    else if(direct.length){reason='該門市未見相同 GTIN';action='確認包裝版本、規格及商品條碼。'}
+    else{reason='未見門市直送紀錄';action='核對門市對照與可能的其他配送來源。'}
+    if(channels.length&&!via)action+=' 另查授權批發商的下游明細。';
+    if(via&&reason!=='可能經授權批發商')action+=' 另有授權批發商上游紀錄，須補查下游。';
+    if(!complete)action+=' 帳期可能不全，請補舊帳。';
+    return result(reason,action);
+  });
+}
+function node(parent,tag,cls,text){
+  const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;
+}
+function draw(){
+  const pending=output.filter(x=>!x.ok);
+  $('count').textContent=output.length;$('matched').textContent=output.length-pending.length;$('pending').textContent=pending.length;
+  $('download').disabled=!pending.length;
+  const selected=$('filter').checked?pending:output;
+  $('summary').textContent=($('history').checked?'帳期由使用者確認。':'帳期未確認，未對上的項目請先補查歷史出貨及舊庫存。')+' 顯示 '+selected.length+' 筆，按觀察行次排列。';
+  const area=$('results');area.replaceChildren();
+  for(const {o,store,reason,action,ok} of selected){
+    const article=node(area,'article','review'+(ok?' ok':''),'');
+    const left=node(article,'div','','');
+    node(left,'p','ref','第 '+o.line+' 行 · '+o.type+' · '+o.date);
+    node(left,'p','code',o.code+(store?' → '+store:'')+' / '+o.gtin);
+    node(left,'p','muted',o.lot?'批號 '+o.lot:'未填觀察批號');
+    const middle=node(article,'div','','');
+    node(middle,'p','finding',reason);
+    node(middle,'p','muted',o.type==='上架'?'僅見陳列，成交未確認。':'有購買觀察，來源未確認。');
+    node(article,'p','follow',action);
+  }
+}
+function invalidate(){
+  output=[];$('results').replaceChildren();$('download').disabled=true;
+  for(const id of ['count','matched','pending'])$(id).textContent='—';
+  $('message').textContent='';$('summary').textContent='資料已變更，請重新核對。';
+}
+function run(){
+  invalidate();
+  try{
+    const ship=parse('ship'),obs=parse('obs'),map=parse('map');
+    if(!obs.length)throw Error('請先貼上至少一筆匿名觀察。');
+    if(!ship.length)throw Error('請先貼上至少一筆自有出貨紀錄。');
+    output=checks(ship,obs,map,$('history').checked);draw();
+  }catch(e){$('message').textContent=e.message;$('summary').textContent='資料需要修正，尚未產生本次結果。'}
+}
+function initialize(useExample){
+  if(dirty&&!confirm('這會取代目前輸入的資料。是否繼續？'))return;
+  for(const key of Object.keys(example))$(key).value=useExample?example[key]:'';
+  $('history').checked=false;$('filter').checked=false;dirty=false;
+  $('source').textContent=useExample?'虛構範例':'空白帳冊';
+  if(useExample)run();else{invalidate();$('summary').textContent='請填寫資料後再核對。';$('ship').focus()}
+}
+function exportData(){
+  const pending=output.filter(r=>!r.ok);if(!pending.length)return;
+  // Only fixed labels and numeric line numbers leave the page. No raw input.
+  const rows=[['觀察行號','觀察類型','待查原因','人工核對建議','帳期','用途'],...pending.map(r=>[r.o.line,r.o.type,r.reason,r.action,$('history').checked?'填表者確認':'未確認','內部人工複核，無法據此認定違規或採取停供措施'])];
+  const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download='供貨待查-人工複核.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+for(const id of ['ship','obs','map','history'])$(id).oninput=()=>{
+  dirty=true;$('source').textContent='本機編輯';invalidate()
+};
+$('filter').onchange=()=>{if(output.length)draw()};
+$('demo').onclick=()=>initialize(true);$('clear').onclick=()=>initialize(false);
+$('run').onclick=run;$('download').onclick=exportData;
+initialize(true);
+})();
+</script>
+</body>
+</html>

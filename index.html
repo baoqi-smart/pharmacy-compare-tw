@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123f3b"><meta name="description" content="核對包裝內容，分開看每粒價格和結帳金額。">
+<title>藥價透視｜小包、大包，哪個省？</title>
+<script>if(location.protocol==='https:'){for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','apple-touch-icon.png'],['icon','icon-192.png']]){const el=document.createElement('link');el.rel=rel;el.href=href;document.head.append(el)}}</script>
+<style>*{box-sizing:border-box}html{font-size:16px;-webkit-text-size-adjust:100%}body{margin:0;font:15px/1.55 system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}header,main,footer{max-width:1130px;margin:auto;padding:0 26px}
+header,nav,.row,.line,.brand,.actions{display:flex;align-items:center;gap:10px}.row,header,.line{justify-content:space-between}.actions,.row{flex-wrap:wrap}
+header{height:84px;border-bottom:1px solid var(--edge)}.brand{font-weight:800;font-size:21px;letter-spacing:1px}.mark{width:34px;height:34px;background:var(--deep);border-radius:10px;position:relative;display:inline-block;flex-shrink:0}.mark:before,.mark:after{content:"";position:absolute;background:var(--light);border-radius:4px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.7px;line-height:1.3}h2{font-size:19px}h3{font-size:16px}p{margin:6px 0}small,.muted,footer{color:var(--sub);font-size:13px}.intro{margin:30px 0 21px}.intro p{color:var(--sub);font-size:14px}
+button,.btn,input,select,textarea{font:inherit;color:inherit}button,.btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:9px 15px;background:white;border:1px solid var(--edge);border-radius:10px;font-weight:600;font-size:14px;min-height:42px;transition:background .14s}button:hover,.btn:hover{background:var(--tint)}button.primary{color:white;background:var(--accent);border-color:var(--accent)}button.primary:hover{filter:brightness(.89)}button.clean{border:0;background:transparent;color:var(--accent);padding:7px 8px}button.clean:hover{background:var(--tint)}button:disabled{opacity:.45;cursor:default}
+nav{gap:3px}nav button{background:none;border:0;color:var(--sub);font-weight:500}nav button.active{background:var(--deep);color:#fff}
+label{display:block;color:var(--sub);font-weight:500;font-size:13px}input:not([type=checkbox]),select,textarea{color:var(--ink);display:block;width:100%;border:1px solid var(--edge);border-radius:9px;background:#fff;padding:9px 10px;min-height:44px;font-weight:500;font-size:16px;min-width:0;margin:4px 0 0}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}textarea{resize:vertical}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}input:focus,textarea:focus,select:focus,button:focus-visible,summary:focus-visible,.btn:focus-within{outline:3px solid var(--light);outline-offset:1px}a{color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}.grid>*{min-width:0}.card{border:1px solid var(--edge);border-radius:18px;background:#fff;padding:23px;margin-bottom:16px;box-shadow:0 3px 8px #172d3606}.fields{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;margin:14px 0}.fields>*{min-width:0}.check{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:14px}summary{font-size:15px;font-weight:650;cursor:pointer;min-height:36px;padding-top:6px}.dash,hr{border:0;border-top:1px solid var(--edge);margin:18px 0}.dash{padding-top:12px}.kicker{font-size:14px;font-weight:600}.hero{padding:24px;border-radius:18px;color:white;background:var(--deep);margin-bottom:16px;overflow-wrap:anywhere}.hero .kicker{color:var(--light)}.big{font-size:clamp(30px,3.6vw,44px);font-weight:700;line-height:1.25;letter-spacing:-1px;margin:6px 0 12px}.hero p{font-size:14px;color:#f4fafc;margin:3px 0}.hero hr{border-color:#ffffff3b}.hero b{color:var(--light)}.line{gap:12px;margin:11px 0}.line>span{overflow-wrap:anywhere;min-width:0}.line strong{text-align:right;overflow-wrap:anywhere;min-width:0}.tile strong{overflow-wrap:anywhere;max-width:100%}.bar{height:9px;border-radius:4px;background:var(--bg);margin:8px 0 16px;overflow:hidden}.bar i{display:block;background:var(--accent);height:100%;border-radius:4px}.bar.alt i{background:var(--second)}.amount{font-weight:700;font-size:22px;letter-spacing:-.4px;margin:6px 0}.sample{color:#865600;background:#fff2d6;font-size:13px;font-weight:600;padding:5px 10px;border-radius:7px}
+.hint{margin-top:12px;font-size:13px;line-height:1.75;color:var(--sub)}.actions{gap:8px}.tools{padding:4px 0 13px}.tile{padding:15px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}.tile:first-child{border:0}.tile h3{overflow-wrap:anywhere}.tile>.actions{margin-top:8px}.error{color:#ad360d;background:#fff1e9;padding:16px;border-radius:12px;margin-bottom:12px}
+[hidden]{display:none!important}#notice{position:fixed;z-index:40;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:13px 20px;max-width:94%;width:max-content;border-radius:14px;box-shadow:0 4px 25px #0002}footer{border-top:1px solid var(--edge);padding-top:16px;padding-bottom:34px;margin-top:18px}footer a{text-decoration:underline;text-underline-offset:3px}dialog{padding:24px;border:0;border-radius:18px;max-width:min(92vw,530px);color:var(--ink)}dialog::backdrop{background:#08192080}dialog p{margin:12px 0}.wide{width:100%}.compact{font-size:13px;min-height:36px;padding:6px 10px}#history-list{margin-top:10px}#location{font-size:12px}.spaced{margin-top:16px}.result{position:sticky;top:16px}.warn{color:#a44414}.mono{font-variant-numeric:tabular-nums}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.result{position:static}.intro{margin:23px 0 16px}.brand{font-size:18px}.card,.hero{padding:18px}.grid{gap:0}header,main,footer{padding-left:16px;padding-right:16px}header{height:69px}nav button{padding:7px 11px}nav{gap:2px}.fields{gap:10px}.big{font-size:34px}footer{padding-bottom:50px}.intro .actions{width:100%}.intro .actions button{flex:1}.hero{margin-bottom:12px}.intro p{margin-top:6px}}
+@media(max-width:410px){header{gap:5px}.brand{gap:6px;font-size:17px}.mark{transform:scale(.85)}nav button{font-size:13px;padding:7px}.card,.hero{padding:16px}header,main,footer{padding-left:12px;padding-right:12px}.actions{gap:5px}button,.btn{padding:8px 11px}.line{gap:6px}.amount{font-size:19px}}
+@media print{body{background:white}nav,button,.btn,.actions,footer,dialog,#notice,.noprint{display:none!important}.grid{display:block}.card,.hero{break-inside:avoid;box-shadow:none}.hero{background:white;border:1px solid #999}.hero,.hero *{color:black!important}.result{position:static}.intro{margin:10px 0}header{height:50px}input,select{border:none!important;padding:0!important;min-height:20px!important}}
+:root{--bg:#f0f5f2;--ink:#123532;--deep:#123f3b;--accent:#096856;--edge:#d3e0da;--light:#b2f0cb;--sub:#4e6963;--tint:#ddf5e9;--second:#ce8550}
+.mark:before{width:10px;height:24px;left:12px;top:5px;transform:rotate(42deg);border:2px solid var(--light);background:linear-gradient(to bottom,var(--light) 50%,transparent 50%);box-sizing:border-box;border-radius:8px}.mark:after{height:4px;width:4px;left:6px;top:7px}
+.tabrow{display:flex;gap:6px;background:#dfeae5;padding:5px;border-radius:13px;margin:0 0 16px}.tabrow button{flex:1;background:transparent;border:0;color:var(--sub);padding:7px 4px;font-size:14px}.tabrow button.selected{color:var(--ink);background:white;box-shadow:0 2px 4px #12473112}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}.pack input{margin-bottom:10px}.tag{display:inline-flex;border-radius:8px;padding:5px 9px;color:var(--accent);background:var(--tint);font-weight:700}.tag.b{color:#904a1c;background:#fff0dd}
+#match{margin:10px 0 0}.insight{font-weight:600;background:var(--tint);border-radius:11px;padding:12px 14px;color:#11493b;overflow-wrap:anywhere}.hero .big{font-size:clamp(25px,2.7vw,35px)}#topResult{display:none}.hero>small{color:var(--light)}.barcode{font-size:20px;letter-spacing:-1px;margin-right:6px;font-family:monospace}.result button{margin-top:10px}select{max-width:100%}.fields>label{min-width:0}.switch{display:flex;gap:5px;align-items:center}.switch button{flex:1}.pack h3{margin-bottom:8px}.tight{max-width:100%}.accent{color:var(--accent);font-weight:700}.rate{color:var(--light);font-size:27px;letter-spacing:-1px}.fact{border-left:3px solid var(--accent);padding-left:12px}.mini{font-size:12px;color:var(--sub);margin-top:8px}
+@media(max-width:850px){#topResult{display:block}.result .hero{display:none}.tabrow{position:sticky;top:0;z-index:2}.pair{gap:10px}.pack input{padding:8px!important}.pack label{font-size:12px}.hero{padding:17px}.hero .big{margin:5px 0 8px;font-size:26px}.intro p{font-size:13px}.intro{margin-top:17px}.row.tools{padding-bottom:10px}}
+@media print{#topResult{display:none!important}.result .hero{display:block}.tabrow{display:none}}
+</style></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true"></span>藥價透視</div>
+<nav><button id="workTab" class="active">比價</button><button id="savedTab">我的紀錄 <span style="margin-left:4px" id="count">0</span></button></nav></header>
+<main>
+<div id="workspace">
+<div class="intro row"><div><h1>小包、大包，哪個省？</h1><p>核對包裝內容，分開看每粒價格和結帳金額。</p></div>
+<div class="actions noprint"><button id="blank">＋ 新比價</button><button id="example" class="clean">載入範例</button><button id="help" class="clean">使用說明</button></div></div>
+<div class="row tools"><span class="sample" id="demoTag">虛構範例・非市場行情</span><span id="location" class="muted">草稿自動存在此瀏覽器</span></div>
+<div id="topResult"></div>
+<div class="tabrow noprint"><button class="selected" data-page="packs">包裝比價</button><button data-page="usage">效期與習慣</button><button data-page="stores">多店議價</button></div>
+<div class="grid">
+<div id="editor">
+<section id="packs" class="card">
+<div class="row"><h2>兩款商品</h2><div class="actions noprint"><button class="compact" id="scanBtn"><span class="barcode">ıIıI</span>拍條碼</button><button id="paste" class="compact">貼上標示</button></div></div>
+<div class="pair spaced" id="pair"></div>
+<label>比較的成分（可留白）<input id="ingredient" maxlength="90" placeholder="例如葉黃素，兩款須使用相同基準"></label>
+<label class="spaced">核對兩款內容<select id="match"><option value="unknown">還不確定，先看各自單價</option><option value="same">同款、同配方、同含量，包裝可不同</option><option value="similar">部分成分相近，規格有差異</option></select></label>
+<p class="hint">依完整背標與版本核對。成分相似不代表能換藥。每份有 2 粒共 20 mg 時，每粒填 10 mg。</p>
+<details class="dash"><summary>條碼與價格來源</summary><div class="fields"><label>A 條碼<input id="acode" maxlength="20" inputmode="numeric"></label><label>B 條碼<input id="bcode" maxlength="20" inputmode="numeric"></label></div><label>通路、日期與優惠條件<input id="note" maxlength="300" placeholder="只記價格條件，不填個資"></label></details>
+<details class="dash"><summary>試算 A 包裝的毛利區間</summary><p class="hint">只填同稅基的整包銷貨成本估計。別家售價不能當進貨成本。</p><div class="fields"><label>成本下限（元）<input id="low" type="number" inputmode="decimal"></label><label>成本上限（元）<input id="high" type="number" inputmode="decimal"></label></div><div id="gross"></div></details>
+<button class="wide primary spaced noprint" data-next="usage">算算看，到期前用得完嗎？</button>
+</section>
+<section id="usage" hidden><div class="card" id="habit"></div><div class="card"><h2>上次有用完嗎？</h2>
+<p class="hint">記錄已結束使用的包裝，換購同品前會顯示過去沒用完的次數。用途限一般保健食品。</p>
+<div class="fields"><label>當時購入粒數<input id="oldQty" type="number" inputmode="numeric"></label><label>最後剩下幾粒<input id="oldLeft" type="number" inputmode="numeric"></label></div>
+<button id="logWaste">記下這一包</button><div id="pastWaste"></div>
+<details class="dash"><summary>每日攝取參考資料</summary><p class="hint">上限不代表建議用量。營養素、來源、年齡與生理狀態會影響適用標準。請先核對所有來源與產品標示，不要為了用完增加攝取量。此工具沒有自動判定個人安全用量。</p>
+<div class="actions"><a href="https://health99.hpa.gov.tw/storage/files/materials/22384.pdf" target="_blank" rel="noopener noreferrer">台灣國健署</a><a href="https://ods.od.nih.gov/HealthInformation/ODS_Frequently_Asked_Questions/" target="_blank" rel="noopener noreferrer">美國 NIH</a><a href="https://www.mhlw.go.jp/content/12002000/001662701.pdf" target="_blank" rel="noopener noreferrer">日本厚生勞動省</a></div></details>
+<button class="wide primary spaced noprint" data-next="stores">比較多家店的報價</button></div></section>
+<section id="stores" class="card" hidden><h2>一般商品多店比價</h2><label class="spaced">要買足的數量（粒）<input type="number" inputmode="numeric" id="target" placeholder="預設為 A 包裝粒數"></label><div id="offers"></div><details class="dash"><summary>多家報價很接近，下一步怎麼做？</summary>
+<p class="hint">先核對稅費、供貨條件和共同成本，再分別邀請其他來源獨立報價。留存報價原件、日期與規格。若有多次輪流最低、相同罕見錯字或協議訊息，可整理時間線與其他可能原因。單看價格接近無法認定聯合行為。</p><a href="https://mailbox.ftc.gov.tw/mailbox/" rel="noopener noreferrer" target="_blank">前往公平會信箱，自行確認內容後送件</a></details></section>
+</div>
+<aside class="result"><div id="summary"></div><div class="card" id="details"></div><div class="card" id="negotiate" hidden></div></aside>
+</div>
+<dialog id="scanner"><div class="row"><h2 id="scanTitle">拍攝商品條碼</h2><button onclick="this.closest('dialog').close()" class="clean">關閉</button></div>
+<label>套用到<select id="which"><option value="a">A 包裝</option><option value="b">B 包裝</option></select></label>
+<div id="scanArea"><p class="hint">拍清楚完整直條碼，左右留白。僅比對你存在本機的紀錄。</p><input hidden type="file" accept="image/*" id="camera"><button id="choose" class="spaced">拍照或選圖</button>
+<label class="spaced">商品條碼<input id="code" inputmode="numeric" maxlength="20"></label><p id="scanMsg"></p></div>
+<div id="pasteArea" hidden><label class="spaced">貼入手機照片辨識出的文字<textarea rows="4" id="labelText" maxlength="4096" placeholder="售價 360 元，30 粒，每 2 粒含葉黃素 20 mg"></textarea></label><p id="parsed" class="hint"></p></div>
+<button id="apply" class="primary wide spaced">套用後核對</button></dialog>
+
+<div class="actions noprint"><button id="save" class="primary">存入紀錄</button><button id="print">列印 / 存 PDF</button><button id="export">匯出試算</button></div>
+</div>
+<section id="previous" hidden><div class="intro row"><h1>我的紀錄</h1><div class="actions"><button id="backup">備份到檔案</button><button onclick="document.getElementById('restore').click()">匯入 JSON</button><input hidden id="restore" type="file" accept=".json,application/json"></div></div>
+<div class="card"><label>搜尋紀錄<input id="filter" type="search" placeholder="品名或條碼"></label><div id="history-list"></div></div>
+<p class="hint">只保存在目前瀏覽器。若要換機或清除瀏覽器資料，請先備份。備份含完整紀錄及當前草稿，請自行妥善保存。</p></section>
+</main>
+<footer><div class="row"><span>寶淇智慧科技　·　藥價透視 v0.1.0</span><a href="supply.html" id="supplyLink">供應商出貨核對</a><a href="https://github.com/baoqi-smart/pharmacy-compare-tw" target="_blank" rel="noopener noreferrer">原始碼與貢獻指南 ↗</a></div>
+<p>AGPL-3.0-only　·　本機試算，資料不會自動上傳。手機可從瀏覽器選單加入主畫面。</p></footer>
+<dialog id="guide"><h2>藥價透視怎麼用？</h2><p>1. 兩款都輸入一次購買的實付款、實得數量。運費與折扣按實際結帳條件分攤。買多包時請核對優惠能否重複。</p><p>2. 只比同一成分。每份兩粒合計 20 mg，就填每粒 10 mg。成分欄可同時留白。條碼只用於搜尋此裝置的舊紀錄，無法證明配方一致。</p><p>3. 只有核過完整配方與版本才選同款。工具不判定用藥是否可以替換。成本試算採相同稅基，不能用別家售價推算店家進價。</p><p>4. 在「我的紀錄」中帶入舊資料、更新價格或備份。手機可先從照片拷貝文字貼入，確認無誤再存檔。</p><form method="dialog"><button class="primary wide">關閉</button></form></dialog>
+<div role="status" id="notice" hidden></div>
+<script>
+'use strict';
+function requireValue(v,msg){ if(!v) throw new Error(msg); }
+function numberOK(x,zero=false){return Number.isFinite(x)&&x<1e12&&(zero?x>=0:x>0)}
+function goodName(s){return typeof s==='string'&&s.trim().length>0&&s.length<=200}
+function estimate(total,low,high){
+  requireValue(numberOK(low,true)&&numberOK(high,true)&&low<=high,'請核對成本上下限，金額須小於一兆，且上限不可低於下限。');
+  return {costLow:low,costHigh:high,grossLow:total-high,grossHigh:total-low,
+         rateLowPct:(total-high)/total*100,rateHighPct:(total-low)/total*100,
+         note:'依輸入的成本假設試算，並非業者已確認的毛利或淨利。'};
+}
+function retail({a,b,match,costLow,costHigh}){
+  requireValue(['same','similar','unknown'].includes(match),'請選擇商品關係。');
+  const hasMg = a?.mg!==undefined||b?.mg!==undefined;
+  function pack(p){
+    requireValue(goodName(p?.name),'請輸入兩款商品名稱。');
+    requireValue(numberOK(p.price)&&Number.isSafeInteger(p.qty)&&p.qty>0&&p.qty<1e8,'每包實付須大於零，數量須為正整數。');
+    if(hasMg)requireValue(numberOK(p.mg)&&p.mg>=0.000001,'兩款都須填寫每單位含量，或全部留白。');
+    return {name:p.name,price:p.price,qty:p.qty,unitPrice:p.price/p.qty,...(hasMg?{mg:p.mg,perGram:p.price*1000/(p.qty*p.mg)}:{})};
+  }
+  const A=pack(a),B=pack(b);
+  if(match==='same')requireValue(A.mg===B.mg,'每單位含量不同，請改選「成分相近」或核對標示。');
+  const packs=Math.ceil(A.qty/B.qty);
+  const comparison=match==='same'?{
+    equivalentB:B.unitPrice*A.qty, unitGap:A.unitPrice-B.unitPrice,
+    savingPct:(1-B.unitPrice/A.unitPrice)*100,
+    buyBPacks:packs,buyBTotal:packs*B.price,leftover:packs*B.qty-A.qty,
+    actualCashDifference:A.price-packs*B.price
+  }:null;
+  const scenario=costLow===undefined&&costHigh===undefined?null:estimate(A.price,costLow,costHigh);
+  return {a:A,b:B,match,comparison,scenario,note:comparison?'同品依使用者確認，整包支出以至少買足 A 的數量計算。':'分列單價，不推論可替代性或可省金額。'};
+}
+if(typeof module!=='undefined')module.exports={retail};
+
+;
+'use strict';
+// Parse a single transcribed price label. Do not infer ingredient identity or equivalence.
+function parseLabel(text) {
+  const result = {};
+  if (typeof text !== 'string' || !text.trim() || text.length > 4096) return result;
+  const s = text.normalize('NFKC').replace(/\s+/gu,' ').trim();
+  if (s.length>4096 || /[\x00-\x1f\u202a-\u202e\u2066-\u2069]/u.test(s)) return result;
+  const value = token => Number(token.replace(/,/g,''));
+  const digits = '(?:[0-9]{1,3}(?:,[0-9]{3}){1,3}|[0-9]{1,12})';
+  const decimal = digits + '(?:\\.[0-9]{1,6})?';
+  const unit = '(?:粒|錠|顆|片|包|袋|支|瓶|入|枚|條|份|罐)';
+  const blocked = /買.{0,8}送|贈|加購|折抵|第二件|第2件|任選|滿.{1,8}折|組合價|[二兩三四五六七八九十] *(?:盒|袋|包|瓶|罐)|[+×*]|[0-9] *[xX] *[0-9]|[0-9] *(?:盒|瓶|包|袋|罐) *[xX]/u.test(s);
+  // Require a currency/price marker. Multiple prices and conditional deals are not resolved.
+  const prefix='(?:NT\\s*\\$|NTD|TWD|新台幣|新臺幣|\\$|特價|實付|優惠價|售價|價格|定價|原價|會員價)';
+  const money = new RegExp('(?:'+prefix+' *:? *('+decimal+')(?![0-9.,])|(?:^|[^0-9.,+/~-])('+decimal+') *元)','gi');
+  const matches = [...s.matchAll(money)];
+  const prices = matches.map(m=>value(m[1]||m[2]));
+  const range = matches.some(m=>/[~–—至-] *$/u.test(s.slice(0,m.index)) ||
+      /^ *(?:[~–—至-]|起)/u.test(s.slice(m.index+m[0].length)));
+  if (!blocked && !range && !/US\$|USD|港幣|人民幣|日圓|日幣|HK\$|元起|折扣|折價/i.test(s) &&
+      prices.length===1 && prices[0]>0 && prices[0]<1e12) result.price=prices[0];
+  // Detach a per-serving declaration before counting package units.
+  const doses = [...s.matchAll(new RegExp('每 *(?:一|('+digits+'))? *('+unit+')','gu'))];
+  const quantities = [];
+  for (const m of s.matchAll(new RegExp('('+digits+') *('+unit+')','gu'))) {
+    const left=s.slice(0,m.index);
+    if (/(?:(?:每|每日|每次|建議|用量|[~–—+-]) *|[0-9.]|[0-9],)$/u.test(left)) continue;
+    quantities.push({qty:value(m[1]),unit:m[2]});
+  }
+  if (!blocked && quantities.length===1 && quantities[0].qty>0 && quantities[0].qty<1e8 &&
+      !new RegExp('[0-9] *(?:~|-|至|–|—) *'+digits+' *'+unit,'u').test(s)) result.qty=quantities[0].qty;
+  const weights=[...s.matchAll(new RegExp('('+decimal+') *(?:mg(?![a-z])|毫克)','giu'))];
+  if (doses.length===1 && weights.length===1) {
+    const dose=doses[0], weight=weights[0];
+    const gap=s.slice(dose.index+dose[0].length,weight.index);
+    const equivalent = x=>['顆','粒'].includes(x)?'粒':x;
+    const n=value(dose[1]||'1');
+    const mg=value(weight[1])/n;
+    const qtyUnit=quantities.length===1 ? quantities[0].unit : null;
+    if (weight.index>=dose.index+dose[0].length && gap.length<=36 && !/(?:[0-9.,]|[~+/–—-] *)$/u.test(gap)
+        && !/[／/;。]/u.test(gap) && (!qtyUnit || qtyUnit==='入' || equivalent(qtyUnit)===equivalent(dose[2]))
+        && mg>=0.000001 && mg<1e12 && n>0 && (!result.qty || n<=result.qty)) result.mg=mg;
+  }
+  return result;
+}
+if(typeof module!=='undefined') module.exports={parseLabel};
+
+;
+// SPDX-License-Identifier: AGPL-3.0-only
+// Local image only. No pixel data, file names or barcode results are retained.
+(() => {
+  'use strict';
+  const parity = ['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG',
+                  'LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+  const left = ['3211','2221','2122','1411','1132','1231','1114','1312','1213','3112']
+    .map(s => Array.from(s, Number));
+  const patterns = left.concat(left.map(widths => widths.slice().reverse()));
+
+  function valid(code) {
+    if (!/^(?:\d{8}|\d{12}|\d{13})$/.test(code) || /^0+$/.test(code)) return false;
+    let sum = 0;
+    for (let i = code.length - 1, weight = 1; i >= 0; i--, weight = 4 - weight)
+      sum += Number(code[i]) * weight;
+    return sum % 10 === 0;
+  }
+
+  // A digit has four alternating runs covering seven modules. Match the
+  // widths locally to tolerate a modest perspective change across the label.
+  function digit(runs, i, unit, allowG) {
+    const scale = (runs[i] + runs[i+1] + runs[i+2] + runs[i+3]) / 7;
+    if (scale < unit * .72 || scale > unit * 1.28) return -1;
+    let best = Infinity, second = Infinity, id = -1;
+    for (let n = 0; n < (allowG ? 20 : 10); n++) {
+      let error = 0;
+      for (let k = 0; k < 4; k++) error += Math.abs(runs[i+k] / scale - patterns[n][k]);
+      if (error < best) { second = best; best = error; id = n; }
+      else if (error < second) second = error;
+    }
+    return best <= 1.55 && second - best >= .26 ? id : -1;
+  }
+
+  function decode(r, start, half) {
+    const middle = start + 3 + 4 * half, end = middle + 5 + 4 * half;
+    if (end + 3 >= r.length) return '';
+    let span = 0;
+    for (let i = start; i < end + 3; i++) span += r[i];
+    const unit = span / (11 + 14 * half);
+    if (unit < 1.5 || r[start - 1] < unit * 4 || r[end + 3] < unit * 4) return '';
+    for (const i of [start, middle, end]) {
+      for (let j = 0; j < (i === middle ? 5 : 3); j++)
+        if (Math.abs(r[i+j] / unit - 1) > .58) return '';
+    }
+    let code = '', flags = '';
+    for (let i = 0; i < half * 2; i++) {
+      const first = i < half;
+      const n = digit(r, first ? start + 3 + 4*i : middle + 5 + 4*(i-half),
+                      unit, first && half === 6);
+      if (n < 0) return '';
+      if (first) flags += n < 10 ? 'L' : 'G';
+      code += n % 10;
+    }
+    if (half === 6) {
+      const prefix = parity.indexOf(flags);
+      if (prefix < 0) return '';
+      code = prefix + code;
+    }
+    return valid(code) ? code : '';
+  }
+
+  function scanRow(rgba, codes) {
+    const gray = new Uint8Array(rgba.length / 4);
+    let min = 255, max = 0;
+    for (let i = 0; i < gray.length; i++) {
+      const v = (rgba[4*i]*77 + rgba[4*i+1]*150 + rgba[4*i+2]*29) >> 8;
+      gray[i] = v;
+      min = Math.min(min,v);
+      max = Math.max(max,v);
+    }
+    if (max - min < 55) return;
+    for (const ratio of [.5, .35, .65]) {
+      const threshold = min + (max - min) * ratio;
+      const runs = [0];
+      let dark = false;
+      for (const v of gray) {
+        if ((v < threshold) !== dark) { dark = !dark; runs.push(0); }
+        runs[runs.length - 1]++;
+      }
+      if (dark) runs.push(0);
+      for (let pass = 0; pass < 2; pass++, runs.reverse()) {
+        for (let start = 1; start + 43 < runs.length; start += 2) {
+          if (runs[start-1] < 6) continue;
+          for (const half of [6,4]) {
+            const value = decode(runs, start, half);
+            if (value) codes.add(value);
+          }
+        }
+      }
+    }
+  }
+
+  async function detect(canvas) {
+    if (typeof window.BarcodeDetector === 'function') {
+      try {
+        const supported = await window.BarcodeDetector.getSupportedFormats();
+        const formats = ['ean_13','ean_8','upc_a'].filter(f => supported.includes(f));
+        if (formats.length) {
+          const hits = await new window.BarcodeDetector({formats}).detect(canvas);
+          const values = new Set(hits
+            .filter(h => formats.includes(h.format) && typeof h.rawValue === 'string' &&
+              h.rawValue.length === ({ean_13:13,ean_8:8,upc_a:12})[h.format] && valid(h.rawValue))
+            .map(h => h.rawValue));
+          if (values.size) return values.size === 1 ? values.values().next().value : '';
+        }
+      } catch (_) { /* Some browsers expose the API but cannot run it. */ }
+    }
+    const ctx = canvas.getContext('2d');
+    const votes = new Map();
+    const lines = Math.min(96, canvas.height);
+    for (let i = 0; i < lines; i++) {
+      const y = Math.floor((i + .5) * canvas.height / lines);
+      const found = new Set();
+      scanRow(ctx.getImageData(0, y, canvas.width, 1).data, found);
+      for (const value of found) votes.set(value, (votes.get(value) || 0) + 1);
+      if (votes.size > 1) return '';
+    }
+    for (const [code, count] of votes) if (count >= 3) return code;
+    return '';
+  }
+
+  window.readEAN = async function readEAN(file) {
+    if (!(file instanceof Blob) || !file.size ||
+        (file.type && !/^image\/(png|jpeg|webp|heic|heif|avif|bmp)$/i.test(file.type))) return '';
+    let url, canvas;
+    try {
+      url = URL.createObjectURL(file);
+      const img = new Image();
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = url;
+      });
+      const w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) return '';
+      const scale = Math.min(1, 2200 / Math.max(w,h));
+      canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
+      const ctx = canvas.getContext('2d', {willReadFrequently:true});
+      ctx.fillStyle = 'white';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return await detect(canvas);
+    } catch (_) { return ''; }
+    finally {
+      if (url) URL.revokeObjectURL(url);
+      if (canvas) canvas.width = canvas.height = 0;
+    }
+  };
+})();
+
+;
+// SPDX-License-Identifier: AGPL-3.0-only
+(() => {
+  'use strict';
+  const day = 86400000;
+  const fields = [
+    ['used30', '近 30 天實際用掉的單位數', 'count', 0],
+    ['stock', '現有可用庫存（單位）', 'count', 0],
+    ['expiryA', 'A 包裝到期日', 'date'],
+    ['expiryB', 'B 包裝到期日', 'date'],
+    ['openDaysA', 'A 開封後期限（天）', 'count', 1],
+    ['openDaysB', 'B 開封後期限（天）', 'count', 1],
+    ['activeUnits', '有使用那天的實際單位數', 'count', 0],
+    ['unitLimit', '專業確認的每日上限（單位）', 'count', 1],
+    ['otherMg', '同日其他來源的該成分（mg）', 'mg', 0],
+    ['limitMg', '專業確認的該成分每日上限（mg）', 'mg', 0]
+  ];
+  // Upper intake levels (µg/day), never recommended intake amounts.
+  const references = [
+    ['台灣',50,'國健署第八版・維生素 D 表一','https://health99.hpa.gov.tw/storage/files/materials/22384.pdf#page=194'],
+    ['美國',100,'NIH ODS・表 4','https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/'],
+    ['日本',100,'厚生勞動省・別表第八','https://www.mhlw.go.jp/web/t_doc?dataId=78ab4652&dataType=0']
+  ];
+  let data = {}, context = {}, output, controls = {}, optional, confirmed, lastScope;
+  function today() {
+    const now = new Date();
+    return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  function example() {
+    const date = new Date(today() + 90 * day).toISOString().slice(0,10);
+    return {used30:12, stock:0, expiryA:date, expiryB:date, activeUnits:1};
+  }
+  function validate(input) {
+    if (!input || typeof input !== 'object' || Array.isArray(input) ||
+        Object.keys(input).some(k => !fields.some(([id]) => id === k)))
+      throw Error('使用紀錄格式有誤。');
+    const clean = {};
+    for (const [key,label,type,min] of fields) {
+      if (!Object.prototype.hasOwnProperty.call(input,key)) continue;
+      const v = input[key];
+      if (type === 'date') {
+        if (typeof v !== 'string' || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(v) ||
+            !Number.isFinite(Date.parse(v)) || new Date(v).toISOString().slice(0,10) !== v)
+          throw Error(label + '請填完整有效日期。');
+      } else if (!Number.isFinite(v) || v < min || v >= 1e8 ||
+                 (type === 'count' && !Number.isInteger(v)) || (key === 'limitMg' && v <= 0)) {
+        throw Error('請核對「'+label+'」，'+(type === 'count' ? '須為整數且至少為 '+min : key === 'limitMg' ? '須為正數' : '不可為負數')+'，小於一億。');
+      }
+      clean[key] = v;
+    }
+    return clean;
+  }
+  function node(parent,tag,text,cls) {
+    const item = document.createElement(tag);
+    if (text) item.textContent = text;
+    if (cls) item.className = cls;
+    parent.appendChild(item);
+    return item;
+  }
+  function syncFields() {
+    if (confirmed) confirmed.checked = false;
+    for (const [key,el] of Object.entries(controls)) el.value = data[key] ?? '';
+    if (optional) optional.open = fields.slice(6).some(([key]) => data[key] !== undefined);
+  }
+  function set(next = {}) {
+    data = validate(next);
+    syncFields();
+    refresh(context);
+  }
+  function mount(el,onChange) {
+    const host = document.createElement('div');
+    host.setAttribute('data-ignore','');
+    controls = {};
+    node(host,'h2','這包到期前用得完嗎？');
+    node(host,'p','限保健食品。沿用上方的計數單位，例如每錠。沒用過或沒有庫存請填 0。','muted');
+    let grid;
+    fields.forEach(([key,label,type,min], i) => {
+      if (i === 6) {
+        optional = node(host,'details');
+        node(optional,'summary','核對有使用當天的紀錄與上限（選填）');
+        node(optional,'p','僅填寫藥師等專業人員已確認適用的上限。成分、計量及涵蓋來源須一致。其他來源沒有時填 0，不清楚請留白。','muted');
+      }
+      if (i === 0 || i === 6) {
+        grid = node(i ? optional : host,'div','','fields');
+        grid.style.gridTemplateColumns = 'repeat(auto-fit,minmax(min(100%,max(145px,45%)),1fr))';
+      }
+      const wrap = node(grid,'label',label);
+      const field = controls[key] = node(wrap,'input');
+      field.dataset.habit = key;
+      field.type = type === 'date' ? 'date' : 'number';
+      if (type !== 'date') {
+        field.inputMode = type === 'count' ? 'numeric' : 'decimal';
+        field.step = type === 'count' ? '1' : 'any';
+        field.min = String(min);
+        field.placeholder = i >= 4 ? '選填' : '';
+      }
+      field.addEventListener('input',() => {
+        if (field.value === '') delete data[key];
+        else data[key] = type === 'date' ? field.value : Number(field.value);
+        refresh(context);
+        if (typeof onChange === 'function') onChange();
+      });
+    });
+    node(optional,'h3','維生素 D 每日上限比對（選填）');
+    node(optional,'p','僅適用 19 歲以上一般健康成人，排除孕期、哺乳期與醫療用途。合計同一天的食品、飲料及補充品，請以 mg 填寫，1 mg ＝ 1,000 μg。不能直接填入 IU。','muted');
+    const confirmation = node(optional,'label','','check');
+    confirmed = node(confirmation,'input');
+    confirmed.type = 'checkbox';
+    confirmed.autocomplete = 'off';
+    confirmation.appendChild(document.createTextNode('我確認符合上述範圍，填的是維生素 D 且已計入所有攝取來源。'));
+    confirmed.addEventListener('change',() => {
+      refresh(context);
+      if (typeof onChange === 'function') onChange();
+    });
+    node(optional,'p','僅本次核對，不儲存勾選狀態。上限（UL）用於評估長期攝取風險，不能當作每日目標或個人安全判定。','muted');
+    output = node(host,'div','','dash');
+    output.setAttribute('aria-live','polite');
+    const how = node(host,'details');
+    node(how,'summary','試算方式與限制');
+    node(how,'p','以近 30 天用量平均推估，從今天算至到期日前一天，先扣現有可用庫存。假設用完庫存才開新包，若填開封期限則取較短的可用期間，未填只看到期日。用量無條件捨去至整單位，整包實付除以預計用掉的單位數即為實際單位成本。','muted');
+    node(how,'p','這是購買成本估算。開封期限請依包裝確認，過去用量不代表適合的用量，不要為避免浪費而增加用量。','muted');
+    el.replaceChildren(host);
+    syncFields();
+    refresh(context);
+  }
+  const number = v => v.toLocaleString('zh-TW',{maximumSignificantDigits:8});
+  const money = v => 'NT$'+v.toLocaleString('zh-TW',{maximumFractionDigits: v < .01 ? 6 : 2});
+  function refresh(input = {}) {
+    context = input || {};
+    if (output) output.replaceChildren();
+    const {a,b,match,mg} = context;
+    const aMg = a?.mg ?? mg, bMg = b?.mg ?? mg;
+    // Use identity changes only to revoke confirmation. Never derive a nutrient
+    // or consent from a product name, a pasted label or an imported record.
+    const scope = [context.ingredient,a?.name,b?.name,aMg,bMg,match,data.activeUnits,data.otherMg];
+    if (confirmed && (!lastScope || scope.some((v,i)=>!Object.is(v,lastScope[i]))))
+      confirmed.checked = false;
+    lastScope = scope;
+    const say = (text,cls = 'muted') => { if (output) node(output,'p',text,cls); };
+    let d;
+    try { d = validate(data); } catch(e) { say(e.message,'warn'); return null; }
+    const {used30,stock,activeUnits,unitLimit,otherMg,limitMg} = d;
+    const same = match === 'same' && aMg === bMg;
+    const reaches = (v,limit) => v >= limit || Math.abs(v-limit) <= Number.EPSILON * limit * 4;
+    if (activeUnits !== undefined && unitLimit !== undefined && reaches(activeUnits,unitLimit))
+      say('紀錄的當日單位數已達或超過填寫的上限，請與藥師核對。','warn');
+    const knownTotal = same && Number.isFinite(aMg) && aMg > 0 &&
+      activeUnits !== undefined && otherMg !== undefined;
+    if (knownTotal) {
+      const total = aMg * activeUnits + otherMg;
+      say('依當日紀錄，該成分合計 '+number(total)+' mg。');
+      if (limitMg !== undefined && reaches(total,limitMg))
+        say('該成分當日合計已達或超過填寫的上限，請與藥師核對。','warn');
+    } else if (limitMg !== undefined && otherMg !== undefined && reaches(otherMg,limitMg)) {
+      say('其他來源已達或超過填寫的成分上限，請與藥師核對。','warn');
+    }
+    if (confirmed?.checked) {
+      if (!/^(?:維生素|維他命|vitamin)\s*d(?:2|3)?$/i.test(String(context.ingredient||'').normalize('NFKC').trim())) {
+        say('成分欄請先明確填寫「維生素 D」，其他成分不適用此表。','warn');
+      } else if (!knownTotal) {
+        say('維生素 D 總量尚未確認。請核對同款規格、每單位毫克數、當日實際單位數及其他來源，缺值不當作零。','warn');
+      } else {
+        const mcg = (aMg * activeUnits + otherMg) * 1000;
+        say('當日維生素 D 合計 '+number(mcg)+' μg。以下列出三地一般成人每日上限。','kicker');
+        const alerted = [];
+        for (const [region,limit,source,url] of references) {
+          const hit = reaches(mcg,limit);
+          if (hit) alerted.push(region);
+          const row = node(output,'div','','row');
+          node(row,'span',region+' '+limit+' μg／日'+(hit?'（已達或超過）':''),'muted');
+          const link = node(row,'a',source,'muted');
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        if (alerted.length)
+          say('當日紀錄已達或超過'+alerted.join('、')+'的維生素 D 上限。請和醫師或藥師核對所有來源，勿以其他地區較高的數值自行調整。','warn');
+        say('各地基準不同。單日數字無法判定長期風險或個人安全性。');
+      }
+    }
+    if (fields.slice(6).some(([key])=>d[key]!==undefined)) {
+      say(!knownTotal || limitMg === undefined || unitLimit === undefined ?
+        '部分用量、含量或上限未知，無法完整核對。此處不判定安全性。' :
+        '比對僅涵蓋填寫的項目，不代表使用安全。');
+    }
+    if (used30 === 0) say('近 30 天用量為零，先不買可避免囤積。','warn');
+    if (!same) { say('請確認兩包為同品規後，再用同一筆使用紀錄比較。'); return null; }
+    if (![a,b].every(p=>Number.isSafeInteger(p?.qty) && p.qty > 0 &&
+        Number.isFinite(p.price) && p.price > 0)) {
+      say('請先填兩包的實付金額與單位數。'); return null;
+    }
+    if (used30 === undefined || stock === undefined || !d.expiryA || !d.expiryB) {
+      say('填妥近 30 天用量、庫存及兩包到期日，就能估算剩餘量。'); return null;
+    }
+    const start = today();
+    function forecast(pack,which) {
+      const days = Math.round((Date.parse(d['expiry'+which])-start)/day);
+      const open = d['openDays'+which];
+      const demand = Math.max(0,Math.floor(Math.max(0,days) * used30 / 30) - stock);
+      const used = Math.min(pack.qty,demand,open === undefined ? Infinity : Math.floor(open * used30 / 30));
+      const effective = used ? pack.price / used : null;
+      say(which+' · '+(days <= 0 ? '已到期或今天到期，' : '距到期 '+days+' 天，')+
+          '預計用掉 '+used+'／'+pack.qty+'，剩 '+(pack.qty-used)+'。'+
+          (used ? '每用掉 1 單位約 '+money(effective)+'。' : '沒有可攤算的用量，先不買。'),used ? '' : 'warn');
+      return {used,effective};
+    }
+    const A = forecast(a,'A'), B = forecast(b,'B');
+    let headline;
+    if (!A.used && !B.used) headline = '兩包都預計用不到，建議先不買。';
+    else if (!A.used || !B.used) headline = (A.used ? 'B' : 'A')+' 包預計用不到，先不買這包。';
+    else {
+      const sticker = a.price/a.qty - b.price/b.qty;
+      const actual = A.effective - B.effective;
+      const near = Math.abs(actual) < 1e-12 * Math.max(A.effective,B.effective);
+      const reversed = sticker * actual < 0 && Math.abs(sticker) > 1e-12 * Math.max(a.price/a.qty,b.price/b.qty);
+      headline = near ? '計入剩餘量後，兩包實際單位成本相同。' :
+        (reversed ? (sticker < 0 ? 'A' : 'B')+' 包標示單價較低，計入剩餘量後反而是 ' : '計入剩餘量後，')+
+        (actual < 0 ? 'A' : 'B')+' 包的實際單位成本較低。';
+    }
+    say(headline,'kicker');
+    return {aUsed:A.used,bUsed:B.used,aEffective:A.effective,bEffective:B.effective,headline};
+  }
+  window.habit = {mount,set,get:()=>({...data}),refresh,validate,example};
+})();
+
+;
+// SPDX-License-Identifier: AGPL-3.0-only
+(function () {
+  'use strict';
+  let rows = [], host, changed, context = {}, loaded = true;
+  const field = k => host.querySelector('[data-of="'+k+'"]');
+  const money = n => 'NT$' + n.toLocaleString('zh-TW', {maximumFractionDigits:2});
+  const cents = n => Math.round(n*100);
+  const valid = n => Number.isFinite(n) && n>=0 && n<1e12 && cents(n)/100===n;
+  const limit = 100;
+  function validate(input) {
+    if(!Array.isArray(input) || input.length>limit) throw Error('每案最多收錄 100 筆報價。');
+    return Array.from(input,(r,i)=>{
+      const bad = msg => {throw Error('報價第 '+(i+1)+' 筆，'+msg);};
+      if (!r || typeof r!=='object' || Array.isArray(r)) bad('格式有誤。');
+      const {alias,price,extra,confirmed} = r;
+      const qty = r.qty;
+      if(typeof alias!=='string'||!alias.trim()||alias.length>60||/[\x00-\x1f\u202a-\u202e\u2066-\u2069]/u.test(alias))bad('請填寫 1 至 60 字的代稱。');
+      if(!Number.isSafeInteger(qty)||qty<=0||qty>=1e8)bad('每包數量須為小於一億的正整數。');
+      if(!valid(price)||price===0||!valid(extra))bad('報價須為正數，另計費用可為零，金額最多兩位小數。');
+      if(typeof confirmed!=='boolean')bad('請核對是否能以相同條件比較。');
+      return {alias:alias.trim(),qty,price,extra,confirmed};
+    });
+  }
+  function reset() {
+    field('alias').value='';field('price').value='';field('extra').value='0';
+    field('qty').value='';field('confirmed').checked=false;
+    field('error').textContent='';
+  }
+  function add() {
+    const number = k => field(k).value.trim()===''? NaN:Number(field(k).value);
+    try {
+      rows=validate([...rows,{alias:field('alias').value,qty:number('qty'),price:number('price'),
+        extra:number('extra'),confirmed:field('confirmed').checked}]);
+    } catch(e) {field('error').textContent=e.message; return;}
+    reset(); display(); changed(); field('alias').focus();
+  }
+  function node(parent,tag,text,style) {
+    const el=document.createElement(tag);el.textContent=text;
+    if(style)el.className=style;
+    parent.appendChild(el);return el;
+  }
+  function display() {
+    if(!host)return;
+    const target=Number(context.qty);const ready=Number.isSafeInteger(target)&&target>0&&target<1e8;
+    const sort=[], pending=[];
+    rows.forEach((r,i)=>{
+      const count=ready?Math.ceil(target/r.qty):null;
+      const total=count===null?null:cents(r.price)*count+cents(r.extra);
+      const ok=Number.isSafeInteger(total);
+      (r.confirmed&&ok?sort:pending).push({r,i,total:ok?total:null,count});
+    });
+    sort.sort((a,b)=>a.total-b.total);
+    const list=field('list');list.replaceChildren();
+    const summary=field('summary');
+    const first=sort[0], second=sort[1];
+    let status=ready?'需求 '+target.toLocaleString('zh-TW')+' 單位，按買足整包後的實付金額排序。':'請先填寫有效的需求數量。';
+    if(first)status+=' 已確認 '+sort.length+' 筆，'+(second?'最低合計 ':'合計 ')+money(first.total/100)+'。';
+    if(second) {
+      const diff=second.total-first.total;
+      if(diff===0)status+=' 前兩筆同價，請核對效期與供貨條件。';
+      else if(diff/first.total<=0.03)status+=' 前兩筆相差 '+money(diff/100)+'（最低價的 3% 以內），可再比較效期與供貨條件。';
+      else status+=' 前兩筆相差 '+money(diff/100)+'。';
+    }
+    summary.textContent=status;
+    for(const group of [sort,pending]) {
+      if(group.length===0)continue;
+      node(list,'h3',group===sort?'已確認同品規':'暫不排名','spaced');
+      for(const {r,i,total,count} of group) {
+        const row=node(list,'div','','tile');
+        const heading=node(row,'div','','row');
+        node(heading,'strong',r.alias);
+        node(heading,'strong',total===null?'待核對':money(total/100));
+        node(row,'div',money(r.price)+'／包 × '+(count===null?'？':count)+' 包 ＋ 另計 '+money(r.extra)+'。每包 '+r.qty+' 單位，未計額外費用的單價 NT$'+(r.price/r.qty).toLocaleString('zh-TW',{maximumSignificantDigits:6})+(count===null?'':'，多買 '+(count*r.qty-target)+' 單位。'),'muted');
+        if(total===null&&count!==null)node(row,'small','總額超出可精確計算範圍，請核對數字。','warn');
+        const actions=node(row,'div','','row');
+        const label=node(actions,'label','','check');
+        const box=node(label,'input','');box.type='checkbox';box.checked=r.confirmed;
+        label.appendChild(document.createTextNode('已核對同品規'));
+        box.onchange=()=>{rows[i].confirmed=box.checked; display(); changed();};
+        const del=node(actions,'button','刪除','compact clean');del.type='button';
+        del.setAttribute('aria-label','刪除 '+r.alias);del.onclick=()=>{rows.splice(i,1);display();changed();};
+      }
+    }
+    // No quotations, contact details or vendor names are copied to the enquiry.
+    const safeText=(s,fallback)=>{
+      if(typeof s!=='string'||!s.trim()||s.length>180||/[\r\n\u202a-\u202e\u2066-\u2069$＄¥￥@]|價|元|折扣|費用|金額|成本|實付|預算|新臺幣|新台幣|NTD?|TWD|[0-9０-９]{4,}|[0-9０-９][,，][0-9０-９]{3}/iu.test(s))return fallback;
+      return s.trim();
+    };
+    const title=safeText(context.title,'【請填寫品名】');
+    const spec=safeText(context.spec,'【請補充品牌、版本與每單位成分含量】');
+    const template='您好，想詢問「'+title+'」的報價。\n規格：'+spec+'\n需求：'+(ready?target+' 單位':'【請填數量與單位】')+'。請列出每包數量、含稅實付、運費、適用優惠條件、效期與可取貨日。若規格有差異，請另外註明，謝謝。';
+    const box=field('rfq');
+    if(box.dataset.template!==template){box.dataset.template=template;box.value=template;field('copied').textContent='';}
+  }
+  function refresh(next={}) {
+    if(!next || typeof next!=='object')next={};
+    if(!loaded && (context.title!==next.title || context.spec!==next.spec)){
+      rows.forEach(r=>{r.confirmed=false;});
+      if(host)field('confirmed').checked=false;
+    }
+    context={title:next.title,spec:next.spec,qty:next.qty};
+    loaded=false;
+    display();
+  }
+  function set(input) {
+    rows=validate(input);loaded=true;
+    if(host){delete field('rfq').dataset.template;reset();display();}
+  }
+  function mount(el,onChange) {
+    changed=typeof onChange==='function'?onChange:()=>{};
+    host=document.createElement('div');
+    host.setAttribute('data-ignore','');
+    host.innerHTML=`
+      <p class="hint">以同一單位計數。每包實付已含折扣，整筆運費只加一次。 規格變更時，請重新確認既有報價。</p>
+      <div class="noprint">
+        <div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))">
+          <label>通路代稱<input data-of="alias" maxlength="60" placeholder="例如 A 家"></label>
+          <label>每包單位數<input data-of="qty" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 60"></label>
+          <label>每包實付（元）<input data-of="price" type="number" inputmode="decimal" min="0.01" step="0.01"></label>
+          <label>另計費用（元）<input data-of="extra" type="number" inputmode="decimal" min="0" step="0.01" value="0"></label>
+        </div>
+        <div class="row"><label class="check"><input type="checkbox" data-of="confirmed">已核對相同品項、規格及單位</label><button type="button" class="primary" data-of="add">加入報價</button></div>
+        <div data-of="error" class="warn" role="alert"></div>
+      </div>
+      <p class="hint" aria-live="polite" data-of="summary"></p>
+      <div data-of="list"></div>
+      <details class="spaced noprint"><summary>取得空白詢價文字</summary>
+      <label>可自行修改，送出前請核對內容。<textarea rows="5" data-of="rfq"></textarea></label>
+      <button type="button" data-of="copy" class="compact spaced">複製詢價文字</button> <small role="status" data-of="copied"></small></details>`;
+    el.replaceChildren(host);
+    field('add').onclick=add;
+    field('copy').onclick=async()=>{
+      const box=field('rfq');
+      try{await navigator.clipboard.writeText(box.value); field('copied').textContent='已複製';}
+      catch {box.focus();box.select();field('copied').textContent='已選取，請手動複製';}
+    };
+    field('rfq').oninput=()=>{field('copied').textContent='';};
+    display();
+  }
+  window.offers={mount,set,get:()=>rows.map(r=>({...r})),validate,refresh};
+})();
+
+
+;
+// SPDX-License-Identifier: AGPL-3.0-only
+(function () {
+  'use strict';
+  const c = n=>Math.round(n*100);
+  const valid = n=>Number.isFinite(n)&&n>=0&&n<1e12&&c(n)/100===n;
+  const money = n=>'NT$'+(n/100).toLocaleString('zh-TW',{maximumFractionDigits:2});
+  function element(parent,tag,label,classes) {
+    const x=document.createElement(tag);
+    if(classes)x.className=classes;
+    if(label!==undefined)x.textContent=label;
+    parent.appendChild(x);return x;
+  }
+  function pair(parent,label,value) {
+    const row=element(parent,'div','','line row');
+    element(row,'span',label);
+    element(row,'strong',value);
+  }
+  function compare(input,qty) {
+    const sources=new Map();
+    if(!Array.isArray(input))return [];
+    for(const row of input){
+      if(!row||row.confirmed!==true||typeof row.alias!=='string'||!row.alias.trim()||
+        !valid(row.price)||row.price===0||!valid(row.extra))continue;
+      if(!Number.isSafeInteger(row.qty)||row.qty<1||qty%row.qty!==0)continue;
+      const total=c(row.price)*(qty/row.qty)+c(row.extra);
+      if(!Number.isSafeInteger(total)||total<=0)continue;
+      const key=row.alias.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+      if(!sources.has(key)||sources.get(key)>total)sources.set(key,total);
+    }
+    return Array.from(sources.values()).sort((a,b)=>a-b);
+  }
+  function script(parent,text) {
+    const lab=element(parent,'label','向店家詢問','spaced');
+    const box=element(lab,'textarea');box.rows=4;box.value=text;
+    const row=element(parent,'div','','actions spaced noprint');
+    const copy=element(row,'button','複製文字','compact');
+    copy.type='button';
+    const status=element(row,'small','');status.setAttribute('role','status');
+    box.oninput=()=>{status.textContent='';};
+    copy.onclick=async()=>{
+      try{await navigator.clipboard.writeText(box.value);status.textContent='已複製，請核對後自行傳送。';}
+      catch{box.focus();box.select();status.textContent='已選取，請手動複製。';}
+    };
+  }
+  window.negotiation=function negotiation(el,ctx={}) {
+    if(!el)return;
+    const parent=document.createElement('div');parent.setAttribute('data-ignore','');
+    el.replaceChildren(parent);
+    const caution=typeof ctx.caution==='string'?ctx.caution.trim():'';
+    if(caution){
+      const warning=element(parent,'div','','error');
+      element(warning,'strong','先暫緩購買，重新確認需要的數量');
+      element(warning,'p',caution).style.overflowWrap='anywhere';
+      script(parent,'您好，我先不購買，想確認有沒有較小包裝。可以提供品名、每包數量、到期日及不綁多件優惠的實付金額嗎？謝謝。');
+      return;
+    }
+    const qty=ctx.qty;
+    if(!valid(ctx.base)||ctx.base===0||!Number.isSafeInteger(qty)||qty<=0||qty>=1e8){
+      element(parent,'p','請先填寫 A 的整包實付與數量。金額最多兩位小數。','hint');return;
+    }
+    const base=c(ctx.base),totals=compare(ctx.offers,qty),n=totals.length;
+    element(parent,'p','只採計已確認同品規、整包剛好買足 '+qty+' 單位的含運實付。請核對報價仍有效，每家用不同代稱，同名取最低額。','hint');
+    if(!n){
+      element(parent,'p','尚無可比的獨立報價，先詢問單包優惠及含運價。','spaced');
+      script(parent,'您好，這個品項若只買 '+qty+' 單位，不加購也不綁會員，是否有單包折扣或免運？請提供同規格商品的最後實付及效期，謝謝。');
+      return;
+    }
+    const best=totals[0],gap=base-best;
+    const mid=Math.floor(n/2);
+    const median=n%2?totals[mid]:totals[mid-1]+Math.round((totals[mid]-totals[mid-1])/2);
+    pair(parent,'最低可比總額（'+n+' 家）',money(best));
+    if(n>1)pair(parent,'可比總額中位數',money(median));
+    let ask;
+    if(gap>0){
+      const pct=100*gap/base;
+      pair(parent,'可爭取的價差',money(gap)+'（'+(pct<0.01?'低於 0.01':pct.toLocaleString('zh-TW',{maximumFractionDigits:2}))+'%）');
+      element(parent,'p','先請對方比照 '+money(best)+'。'+(median>best&&median<base?
+        '若無法跟價，可用中位數 '+money(median)+' 再談，與原價差 '+money(base-median)+'。':
+        '若無法跟價，可詢問能否免運或提供單包折扣，不必為了折扣多買。'),'spaced');
+      ask='您好，我想買同品規共 '+qty+' 單位，想請問您能否比照含運實付 '+money(best)+'？若有條件限制，麻煩一併說明效期、運費和單次購買的優惠。謝謝。';
+    }else{
+      element(parent,'p',gap===0?'目前與最低可比價相同。':'目前已比最低可比價低 '+money(-gap)+'。','spaced');
+      element(parent,'p','目前沒有更低報價支持進一步折讓，可優先核對效期與供貨條件。','hint');
+      ask='您好，請確認這個實付金額是否包含運費、是否需要額外加購，以及商品效期與可取貨時間。謝謝。';
+    }
+    element(parent,'p','價差依輸入的報價試算，無法據此認定業者毛利或保證折讓。','hint');
+    script(parent,ask);
+  };
+})();
+
+
+;
+'use strict';
+const $=id=>document.getElementById(id);
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>v===''?NaN:Number(v), num=id=>n($(id).value), str=id=>$(id).value.trim(), set=(id,v)=>$(id).value=v??'';
+const fmt=(v,d=2)=>Number(v).toLocaleString('zh-TW',{maximumFractionDigits:d});
+const cash=v=>'$'+fmt(v,Math.abs(v)>0&&Math.abs(v)<0.01?6:2);
+const pct=v=>fmt(v,2)+'%';
+const line=(a,b)=>'<div class="line"><span>'+safe(a)+'</span><strong>'+safe(b)+'</strong></div>';
+const range=(a,b,f=cash)=>f(a)+' ～ '+f(b);
+function gross(s){return '<h2>毛利情境試算</h2>'+line('估計成本',range(s.costLow,s.costHigh))+line('毛利區間',range(s.grossLow,s.grossHigh))+line('毛利率',range(s.rateLowPct,s.rateHighPct,pct))+'<p class="hint">毛利率以售價為分母。試算依你輸入的成本，無法據此認定實際毛利或淨利。</p>'}
+let timer;
+function notify(message){$('notice').textContent=message;$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,4400)}
+function saveFile(file,content,type){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type}));link.download=file;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)}
+function csvCell(x){let v=String(x??'').replace(/[\r\n\t]/g,' ');if(/^[\s\uFEFF]*[+=@\-＝＋＠－]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}
+function csv(name,rows){saveFile(name,'\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+let saved=[],isDemo=true,dirty=false;
+function readLocal(k,otherwise){try{return JSON.parse(localStorage.getItem(appKey+k))??otherwise}catch{return otherwise}}
+function writeLocal(k,data){try{localStorage.setItem(appKey+k,JSON.stringify(data));return true}catch{$('location').textContent='無法存入此瀏覽器，請匯出備份';return false}}
+function change(){dirty=true;$('demoTag').hidden=!isDemo;render();writeLocal('draft',{data:capture(),isDemo});}
+function reset(data,demo=false){loadForm(data);isDemo=demo;change();dirty=false}
+function switchView(history){$('workspace').hidden=history;$('previous').hidden=!history;$('workTab').classList.toggle('active',!history);$('savedTab').classList.toggle('active',history);if(history)showHistory();window.scrollTo(0,0)}
+function sync(){if(!writeLocal('saved',saved))return false;$('count').textContent=saved.length;return true}
+function showHistory(){
+  const term=str('filter').toLowerCase();
+  $('history-list').innerHTML=saved.map((entry,i)=>{const [title,description]=describe(entry.data);if(![title,description].join(' ').toLowerCase().includes(term))return '';
+    return '<div class="tile"><small>'+safe(new Date(entry.ts).toLocaleString('zh-TW',{hour12:false}))+(entry.demo?' ・ 範例試算':'')+'</small><h3>'+safe(title)+'</h3><p>'+safe(description)+'</p><div class="actions"><button class="compact" data-open="'+i+'">帶入試算</button><button class="compact clean" data-del="'+i+'">刪除</button></div></div>'
+  }).join('')||'<p class="muted">找不到紀錄。試算後按「存入紀錄」，就能在這裡回看。</p>'
+}
+function replaceOK(){return !dirty||confirm('要取代目前尚未存入紀錄的內容嗎？')}
+function boot(){
+  const store=readLocal('saved',[]);if(Array.isArray(store))saved=store;
+  $('count').textContent=saved.length;
+  $('editor').addEventListener('input',e=>{if(e.target.closest('[data-ignore]'))return;beforeEdit(e);change()});
+  $('workTab').onclick=()=>switchView(false);$('savedTab').onclick=()=>switchView(true);
+  $('help').onclick=()=>$('guide').showModal();
+  $('example').onclick=()=>{if(replaceOK())reset(sample(),true)};
+  $('blank').onclick=()=>{if(replaceOK()){reset(blank(),false);$('editor').querySelector('input').focus()}};
+  $('print').onclick=()=>window.print();
+  $('save').onclick=()=>{try{
+    const data=capture();validateSave(data);const demo=isDemo&&JSON.stringify(data)===JSON.stringify(sample());
+    if(isDemo&&!demo&&!confirm('目前由範例修改，請確認已換成自己的資料。要存為個人紀錄嗎？'))return;
+    saved.unshift({ts:Date.now(),data,demo});if(!sync()){saved.shift();return}isDemo=demo;change();dirty=false;notify('已存入本機紀錄')
+  }catch(e){notify(e.message)}};
+  $('filter').oninput=showHistory;
+  $('history-list').onclick=e=>{let d=e.target.dataset;if(d.open!==undefined&&replaceOK()){const h=saved[+d.open];reset(h.data,h.demo);switchView(false)}
+    if(d.del!==undefined&&confirm('確定刪除這筆紀錄？')){const old=saved.slice();saved.splice(+d.del,1);if(!sync())saved=old;showHistory()}};
+  $('backup').onclick=()=>saveFile(appKey+'backup.json',JSON.stringify({app:appKey,records:saved,draft:{data:capture(),isDemo}},null,2),'application/json');
+  $('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
+    if(f.size>5000000)throw Error('檔案過大，請使用 5 MB 內的 JSON。');
+    const bundle=JSON.parse(await f.text());
+    if(bundle.app===appKey&&Array.isArray(bundle.records)){
+      if(bundle.records.length>5000)throw Error('紀錄過多');for(const h of bundle.records){if(!Number.isFinite(h.ts)||typeof h.demo!=='boolean')throw Error('紀錄格式有誤');validateSave(h.data)}
+      const data=bundle.draft.data;validateDraft(data);
+      if(!confirm('這會將 '+bundle.records.length+' 筆資料合併到本機，並載入備份草稿。是否繼續？'))return;
+      const old=saved;const ids=new Set(old.map(x=>x.ts));saved=old.concat(bundle.records.filter(x=>!ids.has(x.ts))).sort((a,b)=>b.ts-a.ts);
+      if(!sync()){saved=old;return}reset(data,!!bundle.draft.isDemo);
+    }else{const data=fromJSON(bundle);validateDraft(data);if(!replaceOK())return;reset(data,true)}
+    switchView(false);notify('已匯入，請核對資料')
+  }catch(err){notify('無法匯入，'+err.message)}finally{e.target.value=''}};
+  const draft=readLocal('draft',null);
+  try{if(!draft)throw Error();validateDraft(draft.data);reset(draft.data,!!draft.isDemo)}catch{reset(sample(),true)}
+  if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+
+;
+// SPDX-License-Identifier: AGPL-3.0-only
+'use strict';
+const appKey='pharmacy-compare-tw-v1-';
+const packs=['a','b'];
+const opt=id=>str(id)===''?undefined:num(id);
+const nameKey=d=>JSON.stringify([d.a.name.trim().normalize('NFKC'),d.ingredient||'',d.a.mg??'']);
+let waste=[],page='packs';
+$('pair').innerHTML=packs.map(k=>'<div class="pack"><h3 class="tag '+k+'">'+k.toUpperCase()+' 包裝</h3>'+
+  [['name','商品名稱','text'],['price','整包實付（元）','number'],['qty','每包粒數','number'],['mg','每粒含量 mg（選填）','number']].map(([id,label,t])=>
+    '<label>'+label+'<input id="'+k+id+'" type="'+t+'" '+(t==='text'?'maxlength="200"':'inputmode="decimal" step="any" min="0"')+'></label>').join('')+'</div>').join('');
+function blank(){return {a:{name:''},b:{name:''},match:'unknown'}}
+function sample(){return {
+ a:{name:'甲牌葉黃素',price:360,qty:30,mg:10},b:{name:'甲牌葉黃素',price:540,qty:60,mg:10},ingredient:'葉黃素',match:'same',
+ acode:'',bcode:'',note:'',habit:window.habit.example(),waste:[],
+ offers:[{alias:'甲店（範例）',price:295,extra:5,qty:30,confirmed:true},{alias:'乙店（範例）',price:310,extra:20,qty:30,confirmed:true},{alias:'丙店（範例）',price:348,extra:0,qty:30,confirmed:true}]
+}}
+function capture(){
+ const p=k=>({name:str(k+'name'),price:opt(k+'price'),qty:opt(k+'qty'),mg:opt(k+'mg')});
+ return {a:p('a'),b:p('b'),ingredient:str('ingredient'),match:str('match'),acode:str('acode'),bcode:str('bcode'),note:str('note'),
+ habit:window.habit.get(),waste:waste.map(r=>({...r})),offers:window.offers.get(),target:opt('target'),costLow:opt('low'),costHigh:opt('high')}
+}
+function validateDraft(d){
+ const check=(x,max)=>typeof x==='string'&&x.length<=max,number=x=>x===undefined||Number.isFinite(x);
+ if(!d||!['unknown','same','similar'].includes(d.match)||!packs.every(k=>check(d[k]?.name,200)&&[d[k].price,d[k].qty,d[k].mg].every(number)&&check(d[k+'code']??'',20))
+ ||!check(d.ingredient??'',90)||!check(d.note??'',300)||![d.costLow,d.costHigh,d.target].every(number))throw Error('請核對試算格式。');
+ window.offers.validate(d.offers??[]);window.habit.validate(d.habit??{});
+ if(!Array.isArray(d.waste??[])||(d.waste??[]).length>200||!(d.waste??[]).every(r=>r&&Number.isSafeInteger(r.ts)&&Number.isSafeInteger(r.qty)&&r.qty>0&&Number.isSafeInteger(r.left)&&r.left>=0&&r.left<=r.qty&&check(r.key,900)))throw Error('請核對使用紀錄。');
+}
+function validateSave(d){validateDraft(d); retail(d)}
+function describe(d){return [d.a.name+' / '+d.b.name, packs.map(k=>[d[k+'code'],d[k].qty+' 粒',cash(d[k].price)].filter(Boolean).join(' ')).join(' ・ ')]}
+function fromJSON(raw){return raw?.data??raw}
+function switchPage(next){
+ page=next;
+ for(const button of document.querySelectorAll('[data-page]')){
+   const selected=button.dataset.page===page;
+   button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));
+   $(button.dataset.page).hidden=!selected;
+ }
+ $('negotiate').hidden=page!=='stores';
+}
+function loadForm(d){
+ validateDraft(d);for(const k of packs)for(const f of ['price','qty','mg','name'])set(k+f,d[k][f]);
+ for(const f of ['ingredient','match','acode','bcode','note','target'])set(f,d[f]);
+ set('low',d.costLow);set('high',d.costHigh);set('oldQty','');set('oldLeft','');
+ window.habit.set(d.habit??{});waste=(d.waste??[]).map(r=>({...r}));
+ window.offers.set(d.offers??[]);switchPage('packs');
+}
+function clearContext(){
+ window.habit.set({});window.offers.set([]);set('low','');set('high','');set('target','');set('note','');set('match','unknown')
+}
+function beforeEdit(e){
+ const id=e.target.id;
+ if(['aname','bname','amg','bmg','ingredient','acode','bcode'].includes(id)){
+   set('match','unknown');
+   if(['aname','acode','ingredient','amg'].includes(id))clearContext();
+   else window.habit.set({});
+ }
+ if(id==='aqty'){set('low','');set('high','');set('acode','')}
+ if(id==='bqty')set('bcode','');
+}
+function history(d){
+ const key=nameKey(d),all=new Map();
+ for(const rows of [waste,...saved.filter(r=>!r.demo&&!isDemo).map(r=>r.data.waste??[])])
+   for(const row of rows)if(row.key===key)all.set(row.ts,row);
+ const recent=[...all.values()].sort((a,b)=>b.ts-a.ts).slice(0,3),count=recent.filter(r=>r.left>0).length;
+ const text=!recent.length?'還沒有這項商品的用完紀錄。':'最近 '+recent.length+' 包，有 '+count+' 包沒用完，共剩 '+recent.reduce((s,r)=>s+r.left,0)+' 粒。'+(count>=2?'先盤點庫存，考慮小包或延後購買。':'');
+ $('pastWaste').innerHTML='<p class="hint">'+safe(text)+'</p>'+recent.map(r=>line(new Date(r.ts).toLocaleDateString('zh-TW'),'剩 '+r.left+' / '+r.qty+' 粒')).join('');
+ return count>=2?text:'';
+}
+function hero(title,lead,info){
+ const html='<div class="hero" aria-live="polite"><small>'+safe(title)+'</small><div class="big">'+safe(lead)+'</div><p>'+safe(info)+'</p></div>';
+ $('topResult').innerHTML=$('summary').innerHTML=html;
+}
+function render(){
+ const d=capture(),{a,b}=d;
+ const h=window.habit.refresh(d),past=history(d),warning=$('habit').querySelector('.warn')?.textContent||'';
+ const spec=[d.acode?'條碼 '+d.acode:'',d.ingredient,a.mg?a.mg+' mg／粒':'',a.qty?a.qty+' 粒／包':''].filter(Boolean).join('，');
+ const target=d.target??a.qty;
+ window.offers.refresh({title:a.name,spec,qty:target});
+ let caution=warning||past;
+ if(!caution&&h?.aUsed<a.qty)caution='A 包預估剩下 '+(a.qty-h.aUsed)+' 粒。';
+ if(!caution&&d.target!==undefined&&target!==a.qty)caution='此頁議價以 A 整包為準。需求量和 A 不同時，先依左側或上方的整包總額核對數量。';
+ $('negotiate').innerHTML='<h2>A 包裝怎麼談？</h2><div id="neg"></div>';
+ window.negotiation($('neg'),{base:a.price,qty:a.qty,offers:window.offers.get(),caution});
+ $('gross').innerHTML='';let result;
+ try{result=retail({...d,costLow:undefined,costHigh:undefined})}catch(e){
+   hero('包裝試算',warning?'先核對使用紀錄':'先把兩款資料填好',warning||e.message);
+   $('details').innerHTML='<h2>每粒單價</h2>'+packs.map(k=>numberOK(d[k].price)&&Number.isSafeInteger(d[k].qty)&&d[k].qty>0?line(k.toUpperCase(),cash(d[k].price/d[k].qty)):'').join('')+'<p class="hint">'+safe(e.message)+'</p>';return
+ }
+ if(d.costLow!==undefined||d.costHigh!==undefined){
+   try{$('gross').innerHTML=gross(retail(d).scenario)}catch(e){$('gross').textContent=e.message}
+ }
+ const {comparison:c}=result;
+ const scale=Math.max(result.a.unitPrice,result.b.unitPrice);
+ let body='<h2>貨架上的每粒單價</h2>'+packs.map(k=>{
+  const p=result[k];return line(k.toUpperCase()+' · '+p.qty+' 粒',cash(p.unitPrice))+'<div class="bar '+(k==='b'?'alt':'')+'"><i style="width:'+(p.unitPrice/scale*100)+'%"></i></div>'+(p.perGram===undefined?'':line('換算每克成分',cash(p.perGram)))
+ }).join('');
+ if(!c){hero('同款尚未確認','先分開看單價','規格有差異時，不直接推算替換後能省多少。')}
+ else{
+  const diff=c.actualCashDifference;
+  body+='<div class="dash"><h2>至少買足 '+a.qty+' 粒</h2>'+line('A 一包',cash(a.price))+line('B '+c.buyBPacks+' 包，多 '+c.leftover+' 粒',cash(c.buyBTotal))+'<p class="insight">'+(!diff?'兩款結帳金額相同':'選 B 結帳'+(diff<0?'多付':'少付')+' '+cash(Math.abs(diff)))+'</p></div>';
+  if(h?.aUsed&&h?.bUsed){
+   const cap=h.aEffective*h.bUsed;
+   body+='<div class="dash"><h2>到期前真正用得到的成本</h2>'+line('A 用掉 '+h.aUsed+' 粒',cash(h.aEffective)+'／粒')+line('B 用掉 '+h.bUsed+' 粒',cash(h.bEffective)+'／粒');
+   if(!warning)body+=line('B 與 A 打平的整包價',cash(cap))+'<p class="insight">'+(b.price>cap+1e-8?'B 至少還要降 '+cash(b.price-cap)+'，每粒使用成本才追得上 A。':'以預計用量計，B 每粒成本不高於 A。')+'</p><p class="hint">打平價 ＝ A 每粒使用成本 × B 預計用掉的粒數。價格門檻與商家願意折讓的金額分開算。</p>';
+   const others=window.offers.get().filter(r=>r.confirmed&&r.qty===a.qty).map(r=>r.price+r.extra);
+   if(!warning&&others.length&&Math.min(...others)<a.price){
+     const best=Math.min(...others),limit=best*h.bUsed/h.aUsed;
+     body+=line('若同包 A 買到 '+cash(best),'B 打平價 '+cash(limit))+'<p class="hint">假設另家 A 包到期日、開封期限及使用條件都一樣。請先核對效期，再拿這個價格談。</p>';
+   }
+   body+='</div>';
+   const same=Math.abs(h.aEffective-h.bEffective)<1e-9;
+   hero('計入效期、庫存與近 30 天用量',same?'兩包每粒成本相同':(h.aEffective<h.bEffective?'A':'B')+' 包實際較省','A 每粒 '+cash(h.aEffective)+'，B 每粒 '+cash(h.bEffective)+'。預估 A 剩 '+(a.qty-h.aUsed)+' 粒，B 剩 '+(b.qty-h.bUsed)+' 粒。');
+  }else hero('只看標示單價',!c.unitGap?'兩包每粒同價':'B 每粒'+(c.unitGap>0?'便宜 ':'貴 ')+pct(Math.abs(c.savingPct)),'A 每粒 '+cash(result.a.unitPrice)+'，B 每粒 '+cash(result.b.unitPrice)+'。再填效期與用量，看能否用完。');
+ }
+ if(warning)hero('先暫緩購買',h&&!h.aUsed&&!h.bUsed?'兩包都用不到':'請先核對用量與效期',warning);
+ if(past)body='<p class="error">'+safe(past)+'</p>'+body;
+ $('details').innerHTML=body
+}
+document.querySelectorAll('[data-page],[data-next]').forEach(b=>b.onclick=()=>{switchPage(b.dataset.page||b.dataset.next);document.querySelector('.tabrow').scrollIntoView()});
+$('logWaste').onclick=()=>{
+ const d=capture(),qty=num('oldQty'),left=num('oldLeft');
+ if(!d.a.name||!Number.isSafeInteger(qty)||qty<1||!Number.isSafeInteger(left)||left<0||left>qty)return notify('請先填 A 品名，並核對購入與剩餘數量。');
+ waste.unshift({ts:Date.now(),key:nameKey(d),qty,left});waste=waste.slice(0,200);
+ set('oldQty','');set('oldLeft','');change();notify('已記入草稿，存入紀錄後可跨次比對。')
+};
+function openScan(paste){
+ $('pasteArea').hidden=!paste;$('scanArea').hidden=paste;$('scanTitle').textContent=paste?'貼上單款標示':'拍攝商品條碼';
+ set('labelText','');set('code','');$('parsed').textContent=$('scanMsg').textContent='';$('scanner').showModal()
+}
+$('paste').onclick=()=>openScan(true);$('scanBtn').onclick=()=>openScan(false);$('choose').onclick=()=>$('camera').click();
+$('camera').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ $('scanMsg').textContent='辨識中…';const code=await window.readEAN(f);set('code',code);
+ $('scanMsg').textContent=code?'請核對條碼。':'未讀到條碼，請手動輸入。';e.target.value=''
+};
+$('labelText').oninput=()=>{
+ const p=parseLabel(str('labelText'));
+ $('parsed').textContent=[p.price?cash(p.price):'',p.qty?p.qty+' 粒':'',p.mg?p.mg+' mg／粒':''].filter(Boolean).join(' ・ ')||'沒有明確的價格、粒數或含量，請手動輸入。'
+};
+$('apply').onclick=()=>{
+ const k=str('which'),paste=!$('pasteArea').hidden,code=str('code');
+ let p={},found=false;
+ if(paste){p=parseLabel(str('labelText'));if(!Object.keys(p).length)return notify('未讀到明確資料。')}
+ else{
+   if(!/^\d{6,20}$/.test(code))return notify('請核對條碼數字。');
+   for(const item of saved){if(item.demo)continue;const key=packs.find(x=>item.data[x+'code']===code);if(key){p=item.data[key];found=true;break}}
+ }
+ if(isDemo){if(!replaceOK())return;reset(blank(),false)}
+ if(k==='a')clearContext();else window.habit.set({});
+ set('match','unknown');set(k+'code',paste?'':code);
+ for(const key of ['name','price','qty','mg'])set(k+key,p[key]);
+ $('scanner').close();change();notify(found?'已帶入舊資料，請核對價格與配方。':paste?'已帶入標示，請補上品名並核對。':'查無舊紀錄，已記下條碼。')
+};
+$('export').onclick=()=>saveFile('藥價透視-試算.json',JSON.stringify(capture(),null,2),'application/json');
+if(location.protocol!=='https:')$('supplyLink').href='https://github.com/baoqi-smart/pharmacy-compare-tw/blob/main/supply.html';
+window.habit.mount($('habit'),change);window.offers.mount($('offers'),change);boot();
+
+</script></body></html>

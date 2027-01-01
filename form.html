@@ -1,0 +1,32 @@
+<div id="topResult"></div>
+<div class="tabrow noprint"><button class="selected" data-page="packs">包裝比價</button><button data-page="usage">效期與習慣</button><button data-page="stores">多店議價</button></div>
+<div class="grid">
+<div id="editor">
+<section id="packs" class="card">
+<div class="row"><h2>兩款商品</h2><div class="actions noprint"><button class="compact" id="scanBtn"><span class="barcode">ıIıI</span>拍條碼</button><button id="paste" class="compact">貼上標示</button></div></div>
+<div class="pair spaced" id="pair"></div>
+<label>比較的成分（可留白）<input id="ingredient" maxlength="90" placeholder="例如葉黃素，兩款須使用相同基準"></label>
+<label class="spaced">核對兩款內容<select id="match"><option value="unknown">還不確定，先看各自單價</option><option value="same">同款、同配方、同含量，包裝可不同</option><option value="similar">部分成分相近，規格有差異</option></select></label>
+<p class="hint">依完整背標與版本核對。成分相似不代表能換藥。每份有 2 粒共 20 mg 時，每粒填 10 mg。</p>
+<details class="dash"><summary>條碼與價格來源</summary><div class="fields"><label>A 條碼<input id="acode" maxlength="20" inputmode="numeric"></label><label>B 條碼<input id="bcode" maxlength="20" inputmode="numeric"></label></div><label>通路、日期與優惠條件<input id="note" maxlength="300" placeholder="只記價格條件，不填個資"></label></details>
+<details class="dash"><summary>試算 A 包裝的毛利區間</summary><p class="hint">只填同稅基的整包銷貨成本估計。別家售價不能當進貨成本。</p><div class="fields"><label>成本下限（元）<input id="low" type="number" inputmode="decimal"></label><label>成本上限（元）<input id="high" type="number" inputmode="decimal"></label></div><div id="gross"></div></details>
+<button class="wide primary spaced noprint" data-next="usage">算算看，到期前用得完嗎？</button>
+</section>
+<section id="usage" hidden><div class="card" id="habit"></div><div class="card"><h2>上次有用完嗎？</h2>
+<p class="hint">記錄已結束使用的包裝，換購同品前會顯示過去沒用完的次數。用途限一般保健食品。</p>
+<div class="fields"><label>當時購入粒數<input id="oldQty" type="number" inputmode="numeric"></label><label>最後剩下幾粒<input id="oldLeft" type="number" inputmode="numeric"></label></div>
+<button id="logWaste">記下這一包</button><div id="pastWaste"></div>
+<details class="dash"><summary>每日攝取參考資料</summary><p class="hint">上限不代表建議用量。營養素、來源、年齡與生理狀態會影響適用標準。請先核對所有來源與產品標示，不要為了用完增加攝取量。此工具沒有自動判定個人安全用量。</p>
+<div class="actions"><a href="https://health99.hpa.gov.tw/storage/files/materials/22384.pdf" target="_blank" rel="noopener noreferrer">台灣國健署</a><a href="https://ods.od.nih.gov/HealthInformation/ODS_Frequently_Asked_Questions/" target="_blank" rel="noopener noreferrer">美國 NIH</a><a href="https://www.mhlw.go.jp/content/12002000/001662701.pdf" target="_blank" rel="noopener noreferrer">日本厚生勞動省</a></div></details>
+<button class="wide primary spaced noprint" data-next="stores">比較多家店的報價</button></div></section>
+<section id="stores" class="card" hidden><h2>一般商品多店比價</h2><label class="spaced">要買足的數量（粒）<input type="number" inputmode="numeric" id="target" placeholder="預設為 A 包裝粒數"></label><div id="offers"></div><details class="dash"><summary>多家報價很接近，下一步怎麼做？</summary>
+<p class="hint">先核對稅費、供貨條件和共同成本，再分別邀請其他來源獨立報價。留存報價原件、日期與規格。若有多次輪流最低、相同罕見錯字或協議訊息，可整理時間線與其他可能原因。單看價格接近無法認定聯合行為。</p><a href="https://mailbox.ftc.gov.tw/mailbox/" rel="noopener noreferrer" target="_blank">前往公平會信箱，自行確認內容後送件</a></details></section>
+</div>
+<aside class="result"><div id="summary"></div><div class="card" id="details"></div><div class="card" id="negotiate" hidden></div></aside>
+</div>
+<dialog id="scanner"><div class="row"><h2 id="scanTitle">拍攝商品條碼</h2><button onclick="this.closest('dialog').close()" class="clean">關閉</button></div>
+<label>套用到<select id="which"><option value="a">A 包裝</option><option value="b">B 包裝</option></select></label>
+<div id="scanArea"><p class="hint">拍清楚完整直條碼，左右留白。僅比對你存在本機的紀錄。</p><input hidden type="file" accept="image/*" id="camera"><button id="choose" class="spaced">拍照或選圖</button>
+<label class="spaced">商品條碼<input id="code" inputmode="numeric" maxlength="20"></label><p id="scanMsg"></p></div>
+<div id="pasteArea" hidden><label class="spaced">貼入手機照片辨識出的文字<textarea rows="4" id="labelText" maxlength="4096" placeholder="售價 360 元，30 粒，每 2 粒含葉黃素 20 mg"></textarea></label><p id="parsed" class="hint"></p></div>
+<button id="apply" class="primary wide spaced">套用後核對</button></dialog>
