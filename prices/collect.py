@@ -123,11 +123,26 @@ def collect(shop):
             drops+=1
             print(shop,seq,type(exc).__name__,str(exc)[:90],file=sys.stderr)
             if getattr(exc,'code',0) in (403,429) or (drops>=3 and not out):break
+    if shop=='富康活力藥局' and not drops:
+        from fukang_more import collect_more
+        for item in collect_more():out[(item['url'],'')]=item
     info=dict(name=shop,url=url+'/',ok=bool(out),count=len(out),failures=drops)
     print(info,flush=True)
     return info,list(out.values())
 def main():
-    with ThreadPoolExecutor(max_workers=5) as ex:results=list(ex.map(collect,SITES))
+    from market_prices import collect_market
+    from sea_sources import collect_sea
+    with ThreadPoolExecutor(max_workers=7) as ex:
+        market=ex.submit(collect_market)
+        foods=ex.submit(collect_sea)
+        results=list(ex.map(collect,SITES))
+        for pending in (foods,market):
+            try:
+                value=pending.result()
+                if pending is foods:results.extend(value)
+                else:results.append(value)
+            except Exception as exc:
+                print('Source collection incomplete:',type(exc).__name__,file=sys.stderr)
     rows=[row for _,items in results for row in items]
     if not rows:raise SystemExit('No current results; keeping previous file.')
     feed=dict(updated=stamp(),sources=[src for src,_ in results],rows=rows)

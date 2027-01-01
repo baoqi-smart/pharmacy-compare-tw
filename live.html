@@ -21,6 +21,7 @@ details.sourceinfo{margin-top:1rem;border-top:1px solid var(--border);padding:.4
 @media(max-width:540px){header{margin:.85rem 0}header a.btn{padding:.48rem .58rem;font-size:1rem}form button{padding:.48rem .65rem}button svg{width:22px}input{padding:.5rem}.tools>*{flex:1 1 auto}.price{font-size:1.25rem}.head h2{max-width:100%}#quick{gap:.36rem}#quick button{padding:.4rem .65rem}}
 @media print{header,form,#quick,button,.tools,footer{display:none}article{break-inside:avoid}body{background:white}}
 button.voice{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;padding:.44rem .8rem;min-height:50px;margin-top:.65rem}button.voice svg{flex:none}button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.panel .row{margin-top:1rem}.panel .row>*{max-width:100%;white-space:normal;overflow-wrap:anywhere}#quick button[aria-pressed=true]{background:var(--ink);color:white}
 </style></head>
 <body><header><a class="btn" href="index.html#home">← 藥價透視</a><button id="big" aria-pressed="false">大字</button></header>
 <main><h1>找商品，比價格</h1>
@@ -28,10 +29,10 @@ button.voice{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;pa
 <div class="row" id="quick"></div>
 <div class="line tabs"><p id="groups" role="status"></p><button class="minor" id="refresh">↻ 更新價格</button></div>
 <p id="notice" role="status">正在讀取報價…</p>
-<p>比對同規格的網路標價。運費、會員條件及店內庫存另看原站。</p>
+<p>僅顯示已收錄的公開標價。運費、會員條件及店內庫存另看原站。</p>
 <div id="results"></div>
 <button id="more" hidden>再看 8 項 ↓</button>
-<details class="sourceinfo"><summary>價格從哪裡來？</summary><p>每 30 分鐘排程更新資料。畫面上的項目會自動向原站核價，可能沿用 75 秒內的查詢。頁面顯示的是查詢時間，非商家改價時間。沒有公開的門市或個案報價無法從網站取得。</p><div id="sources"></div></details>
+<details class="sourceinfo"><summary>價格從哪裡來？</summary><p>每 30 分鐘排程更新資料。支援即時核價的商品出現在畫面上時，會自動向原站核價，可能沿用 75 秒內的查詢。頁面顯示的是查詢時間，非商家改價時間。沒有公開的門市或個案報價無法從網站取得。</p><div id="sources"></div></details>
 <div class="row"><a class="btn" href="index.html#calculator">自己試算</a><a class="btn" href="auction.html">邀請報價</a><a class="btn" href="switch.html">找其他店家</a></div></main>
 <footer><a href="https://github.com/baoqi-smart/pharmacy-compare-tw" target="_blank" rel="noopener">免費開源 · AGPL-3.0</a></footer>
 <script src="prices/snapshot.js"></script>

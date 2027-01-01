@@ -123,7 +123,7 @@ footer p{max-width:56em}
   #lookup{font-size:1.17rem;min-width:4em;padding:8px 14px}
   .examples{display:grid;gap:10px}
   #quickPrices{font-size:1.15rem;width:100%}
-  .search-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .search-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .search-examples a{font-size:1rem;min-height:48px;padding:6px 3px}
   .mode-bar{margin:16px 0 12px}
   .mode-bar h2{font-size:1.25rem}

@@ -25,14 +25,23 @@ async function fetchJSON(url,ms){
  try{const res=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal});if(!res.ok)throw Error('unavailable');return await res.json()}finally{clearTimeout(t)}
 }
 function collect(){
- const terms=query.split(/[\s，,]+/).map(norm).filter(Boolean);
+ const text=query.normalize('NFKC').replace(/\b(?:sea[\s-]*buckthorn|seaberry)\b/ig,'沙棘')
+   .replace(/沙棘\s*(?:seed\s+oil)\b/ig,'沙棘籽油').replace(/沙棘\s*oil\b/ig,'沙棘油').replace(/沙棘\s*juice\b/ig,'沙棘汁');
+ const terms=text.split(/[\s，,]+/).map(norm).filter(Boolean);
  const map=new Map();
  feed.rows.forEach((row,i)=>{
   const k=row.group?row.group+'|'+row.unit:'row'+i;
   if(!map.has(k))map.set(k,{rows:[],hit:false,score:0});
   const g=map.get(k);g.rows.push({...row,i});
-  const label=norm(row.name),spec=norm([row.name,row.spec,row.store,row.area,row.key||''].join(' '));
-  if(terms.every(t=>spec.includes(t))){g.hit=true;g.score=Math.max(g.score,terms.every(t=>label.includes(t))?2:1)}
+  const label=norm(row.name),detail=norm([row.name,row.spec].join(' '));
+  // Search aliases expand recall only. Never use a shared ingredient to merge offers.
+  const aliases=[
+   /沙棘(?:全果|果|籽|黃金果)?油/.test(detail)?'沙棘油':'',
+   /沙棘(?:果)?(?:原)?汁/.test(detail)?'沙棘汁 沙棘果汁 沙棘原汁':'',
+   detail.includes('沙棘')&&/保養類|外用保養/.test(detail)?'外用保養':''
+  ];
+  const spec=norm([row.name,row.spec,row.store,row.area,(row.key||'').replace('沙棘果油、沙棘油、全果油','沙棘油、全果油'),...aliases].join(' '));
+  if(terms.every(t=>spec.includes(t))){g.hit=true;g.score=Math.max(g.score,terms.every(t=>label.includes(t)||aliases.includes(t))?2:1)}
  });
  groups=[...map.values()].filter(g=>g.hit).map(g=>{
   g.count=new Set(g.rows.map(r=>r.store)).size;return g;
@@ -184,14 +193,19 @@ function more(auto=false){
 }
 function render(auto){
  if(!feed)return;
- stopSpeech();resetWatch();sequence++;shown=0;collect();
+ stopSpeech();resetWatch();sequence++;shown=0;collect();shortcuts();
  $('results').replaceChildren();
  const n=new Set(groups.flatMap(g=>g.rows.map(r=>new URL(r.url).hostname))).size;
  $('groups').textContent=groups.length+' 項 · '+n+' 個來源網站';
  if(!groups.length){
-  const p=put($('results'),'div','','panel');put(p,'h2','還沒查到這個項目');put(p,'p','試試簡短品名或型號，或點上方常用項目。');
-  button(p,'看全部公開價',()=>search(''));
-  link(p,'上網找其他公開價 ↗','https://www.google.com/search?q='+encodeURIComponent(query+(ph?' 台灣 商品 價格':' 台灣 裝修 工料 單價')),'btn')
+  $('groups').textContent='已查 '+feed.sources.filter(s=>s.ok).length+' 個網站的收錄資料';
+  const p=put($('results'),'div','','panel');
+  put(p,'h2','目前收錄的商品沒有符合「'+query+'」的結果');
+  put(p,'p','可能還沒收錄。試試品牌或成分，或直接到其他網站找。');
+  const links=put(p,'div','','row');
+  if(query)link(links,'到 PChome 查「'+query+'」 ↗','https://24h.pchome.com.tw/search/'+encodeURIComponent(query),'btn strong');
+  button(links,'看全部公開價',()=>search(''));
+  link(links,'上網找其他公開價 ↗','https://www.google.com/search?q='+encodeURIComponent(query+(ph?' 台灣 商品 價格':' 台灣 裝修 工料 單價')),'btn')
  }
  more(auto);
 }
@@ -213,8 +227,18 @@ function search(s){query=s.trim().slice(0,90);$('kw').value=query;
  try{history.replaceState(null,'','#q='+encodeURIComponent(query))}catch{}
  render(true)
 }
-const examples=ph?['適樂膚','施巴','理膚寶水']:['油漆','地板','水電','馬桶'];
-for(const t of ['全部',...examples])button($('quick'),t,()=>search(t==='全部'?'':t));
+function shortcuts(){
+ const sea=/沙棘|sea[\s-]*buckthorn|seaberry/i.test(query);
+ const labels=sea?['沙棘','沙棘油','沙棘汁','沙棘 外用']:['沙棘','適樂膚','施巴','理膚寶水'];
+ const bar=$('quick');
+ if(bar.dataset.mode!==String(sea)){
+  bar.replaceChildren();bar.dataset.mode=String(sea);
+  for(const t of ['全部',...labels]){
+   const ctl=button(bar,t,()=>search(t==='全部'?'':t));ctl.dataset.term=t==='全部'?'':t;
+  }
+ }
+ for(const b of bar.children)b.setAttribute('aria-pressed',String(b.dataset.term===query));
+}
 $('more').onclick=()=>more(false);$('refresh').onclick=()=>update(true);
 $('search').onsubmit=e=>{e.preventDefault();search($('kw').value)};
 query=(params().get('q')||'').trim().slice(0,90);$('kw').value=query;

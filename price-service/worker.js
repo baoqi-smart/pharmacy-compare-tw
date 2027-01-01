@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {extraProbe} from './extra.mjs';
 // Public listings only. The browser supplies an index and version, never a URL.
-const hosts=new Set('www.shds.com.tw shengchiapharmacy.com www.hellopharmacy.com.tw dachangpharmacy.cyberbiz.co shop.fu-kang.com grand-kitchen.com.tw www.soto.com.tw 156booyz.waca.tw 24h.pchome.com.tw www.wmg2.com.tw www.fs-bathroom.com xinminchang.tw www.twsdi.com.tw www.29754356.tw derhon.young-shun.com shareworkshop.tw han1design.com www.scfloors.com.tw www.jiasiangfloor.com.tw mokubiyori.com chengbai-living.com'.split(' '));
+const hosts=new Set('www.altaistw.com www.healthshare.com.tw www.organic-lotus.com www.wedar.shop www.holy.com.tw pxbox.es.pxmart.com.tw www.shds.com.tw shengchiapharmacy.com www.hellopharmacy.com.tw dachangpharmacy.cyberbiz.co shop.fu-kang.com grand-kitchen.com.tw www.soto.com.tw 156booyz.waca.tw 24h.pchome.com.tw www.wmg2.com.tw www.fs-bathroom.com xinminchang.tw www.twsdi.com.tw www.29754356.tw derhon.young-shun.com shareworkshop.tw han1design.com www.scfloors.com.tw www.jiasiangfloor.com.tw mokubiyori.com chengbai-living.com'.split(' '));
 const headers={'Access-Control-Allow-Origin':'*','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Type':'application/json; charset=utf-8'};
 const reply=(data,status=200)=>Response.json(data,{status,headers});
 const val=t=>{
@@ -13,6 +13,9 @@ function ld(s,entry,prices){
  let root;try{root=JSON.parse(s)}catch{return}
  for(const item of (Array.isArray(root)?root:[root]).flatMap(t=>t?.['@graph']??[t])){
   if(![item?.['@type']].flat().includes('Product'))continue;
+  if(entry.sku&&String(item.sku)!==String(entry.sku))continue;
+  if(entry.catalogName&&clean(item.name)!==clean(entry.catalogName))continue;
+  if(entry.group==='fukang-reviewed-959'&&!String(item.description).includes('沙棘籽油'))continue;
   const off=[item.offers].flat();
   for(const o of off){
    if(o?.priceValidUntil&&String(o.priceValidUntil).slice(0,10)<new Date(Date.now()+28800000).toISOString().slice(0,10))continue;
@@ -90,7 +93,7 @@ export default {async fetch(req,env,ctx){
  const row=feed?.rows?.[Number(n)];
  if(!row||feed.updated!==version||!row.check)return reply({ok:false},409);
  if(row.check==='extra'&&(!feed.sources?.some(src=>src.ok&&src.url===row.probeUrl)||kind!=='build'))return reply({ok:false},409);
- const key=new Request(u.origin+u.pathname+'?v=32&rev='+encodeURIComponent(version));
+ const key=new Request(u.origin+u.pathname+'?v=33&rev='+encodeURIComponent(version));
  const cached=await caches.default.match(key);
  if(cached)return cached;
  const paused=new Request(u.origin+'/paused/'+new URL(row.url).hostname);

@@ -65,6 +65,20 @@ with sync_playwright() as p:
   ctx.set_offline(True)
   pg.goto(base+'live.html#q='+('適樂膚' if ph else '水電'))
   pg.wait_for_selector('#results article .price')
+  if ph:
+   for term in ['沙棘','Sea Buckthorn','seaberry','沙棘油','sea buckthorn juice','沙棘籽油 外用','沙棘 外用']:
+    pg.fill('#kw',term);pg.click('#search button')
+    pg.wait_for_selector('#results article .price')
+    fit()
+    card=pg.locator('article').first
+    if term in ['沙棘','Sea Buckthorn','seaberry']:
+     assert '沙棘全果油' in card.inner_text() and card.locator('.source').count()>=2
+     assert all('／盒' in x for x in card.locator('.price').all_inner_texts())
+    if term.endswith('juice'):assert '汁' in card.inner_text()
+    if term.endswith('外用'):assert '保養' in card.inner_text()
+   pg.fill('#kw','zz_nosuchoffer_baoqi');pg.click('#search button')
+   assert '收錄' in pg.inner_text('#groups')
+   assert pg.locator('.panel a').first.get_attribute('href')=='https://24h.pchome.com.tw/search/zz_nosuchoffer_baoqi'
   pg.goto(base+'basket.html')
   assert '219' in pg.inner_text('#target') if ph else '5,000' in pg.inner_text('#target')
   pg.fill('#stock','50');assert '0' in pg.inner_text('#target')

@@ -31,3 +31,18 @@ test('Inconsistent or changed scope and duplicate quotes are rejected',async()=>
   const {answer}=await run({body});assert.equal(answer.ok,false);
  }
 });
+test('Only use the indexed variant, ingredient and unexpired TWD stock when refreshing a listing',()=>{
+ const js=fs.readFileSync('price-service/worker.js','utf8').replace(/^import .*$/m,'').replace('export default {','globalThis.worker={');
+ const ctx={};vm.runInNewContext(js,ctx);
+ const offers={priceCurrency:'TWD',availability:'https://schema.org/InStock',price:'584'};
+ const item={'@type':'Product',sku:'A123',name:'沙棘全果油 30顆',offers};
+ const prices=(r,i)=>{const a=[];ctx.ld(JSON.stringify(i),r,a);return a};
+ const r={sku:'A123',catalogName:item.name};
+ assert.deepEqual(prices(r,item),[584]);
+ for(const data of [{sku:'A124'},{name:'沙棘果油 30顆'},{name:item.name+' 三盒'},{offers:{...offers,priceCurrency:'USD'}},{offers:{...offers,availability:'OutOfStock'}},{offers:{...offers,priceValidUntil:'2000-01-01'}}]){
+  assert.deepEqual(prices(r,{...item,...data}),[]);
+ }
+ const cream={group:'fukang-reviewed-959'};
+ assert.deepEqual(prices(cream,item),[]);
+ assert.deepEqual(prices(cream,{...item,description:'外用，含沙棘籽油'}),[584]);
+});

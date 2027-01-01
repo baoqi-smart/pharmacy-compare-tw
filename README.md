@@ -2,9 +2,11 @@
 
 [手機或電腦開啟比價](https://baoqi-smart.github.io/pharmacy-compare-tw/) · [供應商出貨核對](https://baoqi-smart.github.io/pharmacy-compare-tw/supply.html) · [取得離線版](https://github.com/baoqi-smart/pharmacy-compare-tw/releases/latest)
 
-v0.3.2 是保健食品與一般零售商品的開源試用版。免帳號、免安裝，所有範例皆為虛構。
+v0.3.3 是保健食品與一般零售商品的開源試用版。免帳號、免安裝，所有範例皆為虛構。
 
 ## 公開查價與大字模式
+
+[試查沙棘](https://baoqi-smart.github.io/pharmacy-compare-tw/live.html#q=沙棘)。輸入「沙棘」或「sea buckthorn」可查看已收錄的商品，點「沙棘油」「沙棘汁」「沙棘 外用」縮小範圍。標示相同成分只供搜尋，品名和包裝規格必須相符才能放在一起比價。查無結果時，可以帶著關鍵字直接開啟其他網站。
 
 滑動瀏覽時，可見的商品或工程項目會自動向已收錄的來源核價。原站拒絕查詢時會暫停重試，保留上次取得的價格及時間。批次資料以每筆的實際查得時間為準。
 
