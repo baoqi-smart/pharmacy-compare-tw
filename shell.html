@@ -1,35 +1,91 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#123f3b"><meta name="description" content="核對包裝內容，分開看每粒價格和結帳金額。">
-<title>藥價透視｜小包、大包，哪個省？</title>
+<meta name="theme-color" content="#123f3b"><meta name="description" content="免費查詢多家藥局與通路的一般商品公開價格，試算不同包裝、效期與優惠。">
+<title>藥價透視｜查商品價格</title>
 <script>if(location.protocol==='https:'){for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','apple-touch-icon.png'],['icon','icon-192.png']]){const el=document.createElement('link');el.rel=rel;el.href=href;document.head.append(el)}}</script>
 <style>/* CSS */</style></head>
-<body>
-<header><div class="brand"><span class="mark" aria-hidden="true"></span>藥價透視</div>
-<nav><button id="workTab" class="active">比價</button><button id="savedTab">我的紀錄 <span style="margin-left:4px" id="count">0</span></button></nav></header>
-<main>
-<div id="workspace">
-<div class="intro row"><div><h1>小包、大包，哪個省？</h1><p>核對包裝內容，分開看每粒價格和結帳金額。</p></div>
-<div class="actions noprint"><button id="blank">＋ 新比價</button><button id="example" class="clean">載入範例</button><button id="help" class="clean">使用說明</button></div></div>
-<div class="quick noprint" aria-label="實用工具"><a href="basket.html">只買特價品</a><a href="playbook.html">促銷拆解</a><a href="switch.html">換家藥局</a><a href="switch.html#scenario">跨店混搭</a><a href="auction.html">邀請競標</a><a href="market.html">歷史成交</a><a href="origin.html">產地與附約</a><a href="overseas.html">海外到手價</a><a href="refill.html">補貨提醒</a><a href="supply.html">批號核對</a><a href="review.html">報價異常</a><button id="setupApp">免費安裝</button></div>
- <dialog id="howInstall"><h2>隨時打開比價</h2><p id="installTip"></p><div class="actions"><button class="primary" id="goInstall" hidden>安裝到裝置</button><button id="keepBrowsing">直接免費用</button></div></dialog>
+<body class="shop">
+<header>
+  <a class="brand" href="#home" aria-label="藥價透視首頁"><span class="mark" aria-hidden="true"></span>藥價透視</a>
+  <div class="utility noprint">
+    <button id="largeType" type="button" aria-pressed="false" aria-label="大字模式"><span aria-hidden="true">大字</span></button>
+    <button id="setupApp" type="button" aria-label="免費安裝"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>安裝</button>
+  </div>
+</header>
+<dialog id="howInstall" aria-labelledby="installTitle"><h2 id="installTitle">加入主畫面，隨時查價</h2><p id="installTip"></p><div class="actions"><button class="primary" id="goInstall" hidden>安裝到裝置</button><button id="keepBrowsing">直接免費用</button></div></dialog>
  <script>(()=>{let prompt;const el=id=>document.getElementById(id),dialog=el('howInstall');
  const tell=()=>{el('installTip').textContent=matchMedia('(display-mode: standalone)').matches?'你正在使用已安裝的版本。':location.protocol!=='https:'?'離線包可直接使用。請從官網開啟線上版安裝。':/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'在 Safari 點「分享」再選「加入主畫面」。若在其他 App 內，請先用 Safari 開啟。':prompt?'按下安裝，加入手機主畫面或電腦。':'用 Chrome 或 Edge 開啟，從選單選「安裝應用程式」或「加入主畫面」。沒有選項時也可以直接使用。';el('goInstall').hidden=!prompt};
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;tell()});
  el('goInstall').onclick=async()=>{if(prompt){await prompt.prompt();prompt=null;tell();dialog.close()}};
- el('setupApp').onclick=()=>{tell();dialog.showModal()};el('keepBrowsing').onclick=()=>dialog.close();
- if(location.hash==='#install'){el('setupApp').click();history.replaceState(null,'',location.pathname)}
+ el('setupApp').onclick=()=>{tell();if(!dialog.open)dialog.showModal()};el('keepBrowsing').onclick=()=>dialog.close();
+ if(location.hash==='#install'){el('setupApp').click();try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
  })()</script>
- <div class="row tools"><span class="sample" id="demoTag">虛構範例・非市場行情</span><span id="location" class="muted">草稿自動存在此瀏覽器</span></div>
+<main>
+<section id="home" aria-labelledby="homeTitle">
+  <div class="search-intro">
+    <div><h1 id="homeTitle" tabindex="-1">查商品價格</h1><p>一次看多家店的日用品售價。</p></div>
+    <svg class="scene" aria-hidden="true" focusable="false" width="340" height="228" viewBox="0 0 340 228" fill="none"><ellipse cx="183" cy="214" rx="150" ry="12" fill="#d2b687" opacity=".17"/>
+    <path d="M60 206V115C60 62 104 22 163 22s129 20 129 102v82Z" fill="var(--paper-shadow)"/>
+    <circle cx="273" cy="59" r="32" fill="#f7d39b"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" stroke="var(--sketch)">
+    <path d="M16 208h309M34 215h92m16 0h21m92 0h57"/>
+    <path d="M281 27v-9m9 12 5-8m1 15 9-4M65 54c5-5 10-4 14 0 4-8 12-11 19-8M30 91c4-4 9-4 13-1 3-5 8-6 11-6"/><path fill="#ffe5b2" d="M90 78h166v130H90z"/><path fill="#f9fcf3" d="M101 120h64v88h-64z"/>
+    <path fill="#c6ded8" d="M108 127h50v55h-50zM176 120h68v61h-68z"/>
+    <path stroke="#fff" d="m115 157 20-24m-13 27 21-25m38 22 20-24m-13 26 8-10m27-7 10-12"/>
+    <path d="M108 191h50M151 165v12M176 137h68m-68 20h68M88 112h170"/>
+    <path fill="#f9fcf3" d="M92 58h161q6 0 6 6v21H86V64q0-6 6-6Z"/>
+    <path fill="#ffefd9" d="M87 79h171l13 24v4c0 10-19 13-22 0-2 12-18 12-22 0-3 13-19 12-22 0-4 13-19 12-22 0-3 13-19 13-22 0-3 12-19 12-22 0-3 13-19 13-22 0-3 12-19 12-22 0-3 13-20 10-20 0v-4Z"/>
+    <path fill="#6cab90" d="m87 79-12 24v4c0 10 17 13 20 0l12-28zm38 0-8 28c3 13 19 13 22 0l5-28zm39 0-3 28c3 13 19 13 22 0l-1-28zm37 0 4 28c3 12 19 13 22 0l-6-28zm39 0 9 28c3 13 22 10 22 0v-4l-13-24Z"/>
+    <path d="M74 103h197M98 68h29m91 0h28"/>
+    <rect x="144" y="35" width="58" height="45" rx="8" fill="#fffcf1"/>
+    <path fill="#599c80" d="M168 43h10v9h9v11h-9v9h-10v-9h-9V52h9Z"/>
+    <path fill="#d78e6e" d="M182 148h10v9h-10zM198 144h11v13h-11zM222 144h14v13h-14z"/>
+    <path d="M184 145h6m10-4h7m18 0h8M190 169h8m10-1h17"/>
+    <path d="M222 206v-42q0-7 8-7h3v-7h23v7h3q8 0 8 7v42Z" fill="#fefefe"/>
+    <rect x="230" y="144" width="29" height="10" rx="2" fill="#e7a277"/>
+    <path d="M222 173h45v21h-45Z" fill="#a1cdb3"/><path d="M237 179h16m-16 7h11"/>
+    <rect x="260" y="162" width="30" height="46" rx="2" fill="#ffefd8"/><path d="M260 173h30m-30 26h30"/>
+    <path d="M268 183q11 0 11 11-11 0-11-11Zm11 3q-1-7 6-8 0 6-6 8Z" fill="#9bc6a8"/><path d="M65 186q3-24-10-57m12 43 12-25m-15 33-19-23"/>
+    <path d="M64 152q2-27-17-32 1 25 17 32Zm4 19q23-9 19-34-20 8-19 34Zm-8 8q-23-1-28-28 24 6 28 28Z" fill="#86ac85"/>
+    <path d="M44 181h41l-5 27H49Z" fill="#df9771"/><rect x="41" y="177" width="46" height="8" rx="2" fill="#f3bd8f"/>
+    <path d="M51 192h7m-4 6h6"/></g></svg>
+  </div>
+  <form id="priceForm" role="search" action="live.html" method="get">
+    <label for="priceSearch" class="price-field"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span class="visually-hidden">輸入品牌或商品</span><input type="search" name="q" maxlength="100" id="priceSearch" placeholder="輸入品牌或商品" autocomplete="off" enterkeyhint="search"></label>
+    <button type="submit" id="lookup">查價</button>
+  </form>
+  <div class="examples">
+    <a href="live.html" id="quickPrices">一鍵查公開價 <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <div class="search-examples" role="group" aria-label="點選範例直接查價"><a href="live.html?q=適樂膚">適樂膚</a><a href="live.html?q=施巴">施巴</a><a href="live.html?q=理膚寶水">理膚寶水</a></div>
+  </div>
+</section>
+<div class="mode-bar noprint">
+  <h2 id="commonTitle">常用工具</h2>
+  <button id="homeTab" hidden><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>首頁</button>
+  <button id="workTab" hidden>試算</button>
+  <button id="savedTab"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v5h5M3 10a9 9 0 1 1 .6 6M12 7v5l3 2"/></svg>我的紀錄<span id="count">0</span></button>
+</div>
+<div id="homeTools" class="choices" aria-labelledby="commonTitle">
+<a class="choice" id="advanced" href="#calculator"><svg aria-hidden="true" focusable="false" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="17" width="18" height="25" rx="3" fill="#fff5d9"/><path d="M9 17v-5h12v5M6 25h18M6 35h18"/><rect x="27" y="11" width="16" height="31" rx="3" fill="white"/><path d="M29 11V6h12v5M27 20h16M27 34h16M35 23v8m-4-4h8"/></svg><strong>比較包裝</strong><span>大包有省嗎？</span></a>
+<a class="choice" href="basket.html"><svg aria-hidden="true" focusable="false" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff6df" d="m6 25 19-19h14q3 0 3 3v14L23 42q-2 2-4 0L6 29q-2-2 0-4Z"/><circle cx="34" cy="14" r="2.7"/><path d="M17 31 29 21"/><circle cx="18" cy="22" r="2.3" fill="white"/><circle cx="28" cy="30" r="2.3" fill="white"/></svg><strong>拆開優惠</strong><span>加購划算嗎？</span></a>
+<a class="choice" href="switch.html"><svg aria-hidden="true" focusable="false" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="white" d="m7 27-4 14 13-3 16 4 13-3-4-14-10 3-15-4Z"/><path d="m17 25-1 13m15-10 1 14"/><path fill="#ffdfa0" d="M36 15c0 8-9 16-12 19-3-3-12-11-12-19a12 12 0 0 1 24 0Z"/><circle cx="24" cy="15" r="4.5" fill="white"/></svg><strong>找藥局</strong><span>看地址、電話</span></a>
+<a class="choice" href="auction.html"><svg aria-hidden="true" focusable="false" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10H7a2 2 0 0 0-2 2v27q0 2 2 2h21q2 0 2-2v-3" fill="white"/><rect x="12" y="6" width="28" height="29" rx="3" fill="#fff6df"/><path d="M18 13h15M18 19h8M18 25h6"/><circle cx="34" cy="30" r="8" fill="white"/><path d="m30 30 3 3 5-6m1 9 5 6"/></svg><strong>請店家報價</strong><span>私下邀請多家</span></a>
+</div>
+<details class="all-tools noprint" id="allTools"><summary>更多工具</summary>
+<div class="quick noprint" aria-label="實用工具"><a href="basket.html">只買特價品</a><a href="playbook.html">促銷拆解</a><a href="switch.html">換家藥局</a><a href="switch.html#scenario">跨店混搭</a><a href="auction.html">邀請競標</a><a href="market.html">歷史成交</a><a href="origin.html">產地與附約</a><a href="overseas.html">海外到手價</a><a href="refill.html">補貨提醒</a><a href="supply.html">批號核對</a><a href="review.html">報價異常</a></div>
+</details>
+<div id="workspace" hidden>
+<div class="intro row"><div><h1 tabindex="-1">小包、大包，哪個省？</h1><p>核對包裝內容，分開看每粒價格和結帳金額。</p></div>
+<div class="actions noprint"><button id="blank">＋ 新比價</button><button id="example" class="clean">載入範例</button><button id="help" class="clean">使用說明</button></div></div>
+<div class="row tools"><span class="sample" id="demoTag">範例金額，非實際報價</span><span id="location" class="muted">草稿自動存在此瀏覽器</span></div>
 <!-- CONTENT -->
 <div class="actions noprint"><button id="save" class="primary">存入紀錄</button><button id="print">列印 / 存 PDF</button><button id="export">匯出試算</button></div>
 </div>
-<section id="previous" hidden><div class="intro row"><h1>我的紀錄</h1><div class="actions"><button id="backup">備份到檔案</button><button onclick="document.getElementById('restore').click()">匯入 JSON</button><input hidden id="restore" type="file" accept=".json,application/json"></div></div>
+<section id="previous" hidden><div class="intro row"><h1 tabindex="-1">我的紀錄</h1><div class="actions"><button id="backup">備份到檔案</button><button onclick="document.getElementById('restore').click()">匯入 JSON</button><input hidden id="restore" type="file" accept=".json,application/json"></div></div>
 <div class="card"><label>搜尋紀錄<input id="filter" type="search" placeholder="品名或條碼"></label><div id="history-list"></div></div>
 <p class="hint">只保存在目前瀏覽器。若要換機或清除瀏覽器資料，請先備份。備份含完整紀錄及當前草稿，請自行妥善保存。</p></section>
 </main>
-<footer><div class="row"><span>寶淇智慧科技　·　藥價透視 v0.2.0</span><a href="supply.html" id="supplyLink">供應商出貨核對</a><a href="https://github.com/baoqi-smart/pharmacy-compare-tw" target="_blank" rel="noopener noreferrer">原始碼與貢獻指南 ↗</a></div>
+<footer><div class="row"><span>寶淇智慧科技　·　藥價透視 v0.3.0</span><a href="supply.html" id="supplyLink">供應商出貨核對</a><a href="https://github.com/baoqi-smart/pharmacy-compare-tw" target="_blank" rel="noopener noreferrer">原始碼與貢獻指南 ↗</a></div>
 <p>AGPL-3.0-only　·　本機試算。建立或參與線上競標才會傳送該案資料。手機可從瀏覽器選單加入主畫面。</p></footer>
 <dialog id="guide"><h2>藥價透視怎麼用？</h2><p>1. 兩款都輸入一次購買的實付款、實得數量。運費與折扣按實際結帳條件分攤。買多包時請核對優惠能否重複。</p><p>2. 只比同一成分。每份兩粒合計 20 mg，就填每粒 10 mg。成分欄可同時留白。條碼只用於搜尋此裝置的舊紀錄，無法證明配方一致。</p><p>3. 只有核過完整配方與版本才選同款。工具不判定用藥是否可以替換。成本試算採相同稅基，不能用別家售價推算店家進價。</p><p>4. 在「我的紀錄」中帶入舊資料、更新價格或備份。手機可先從照片拷貝文字貼入，確認無誤再存檔。</p><form method="dialog"><button class="primary wide">關閉</button></form></dialog>
 <div role="status" id="notice" hidden></div>
