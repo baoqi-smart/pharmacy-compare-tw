@@ -4,11 +4,12 @@
   const day = 86400000;
   const fields = [
     ['used30', '近 30 天實際用掉的單位數', 'count', 0],
-    ['stock', '現有可用庫存（單位）', 'count', 0],
+    ['stock', '備貨期間內可用的庫存（單位）', 'count', 0],
     ['expiryA', 'A 包裝到期日', 'date'],
     ['expiryB', 'B 包裝到期日', 'date'],
     ['openDaysA', 'A 開封後期限（天）', 'count', 1],
     ['openDaysB', 'B 開封後期限（天）', 'count', 1],
+    ['daysWanted', '打算備幾天（留白看未來 30 天）', 'count', 0],
     ['activeUnits', '有使用那天的實際單位數', 'count', 0],
     ['unitLimit', '專業確認的每日上限（單位）', 'count', 1],
     ['otherMg', '同日其他來源的該成分（mg）', 'mg', 0],
@@ -59,7 +60,7 @@
   function syncFields() {
     if (confirmed) confirmed.checked = false;
     for (const [key,el] of Object.entries(controls)) el.value = data[key] ?? '';
-    if (optional) optional.open = fields.slice(6).some(([key]) => data[key] !== undefined);
+    if (optional) optional.open = fields.slice(7).some(([key]) => data[key] !== undefined);
   }
   function set(next = {}) {
     data = validate(next);
@@ -70,16 +71,16 @@
     const host = document.createElement('div');
     host.setAttribute('data-ignore','');
     controls = {};
-    node(host,'h2','這包到期前用得完嗎？');
+    node(host,'h2','先看需要補多少，再算到期成本');
     node(host,'p','限保健食品。沿用上方的計數單位，例如每錠。沒用過或沒有庫存請填 0。','muted');
     let grid;
     fields.forEach(([key,label,type,min], i) => {
-      if (i === 6) {
+      if (i === 7) {
         optional = node(host,'details');
         node(optional,'summary','核對有使用當天的紀錄與上限（選填）');
         node(optional,'p','僅填寫藥師等專業人員已確認適用的上限。成分、計量及涵蓋來源須一致。其他來源沒有時填 0，不清楚請留白。','muted');
       }
-      if (i === 0 || i === 6) {
+      if (i === 0 || i === 7) {
         grid = node(i ? optional : host,'div','','fields');
         grid.style.gridTemplateColumns = 'repeat(auto-fit,minmax(min(100%,max(145px,45%)),1fr))';
       }
@@ -116,6 +117,7 @@
     output.setAttribute('aria-live','polite');
     const how = node(host,'details');
     node(how,'summary','試算方式與限制');
+    node(how,'p','本期缺口＝近 30 天用量 × 備貨天數 ÷ 30，取整數後扣除可用庫存，最低為零。兩邊分別看一包能否補足，未假設優惠可重複使用。效期前每單位成本另算，期間結束時的剩餘量不一定是浪費。','muted');
     node(how,'p','以近 30 天用量平均推估，從今天算至到期日前一天，先扣現有可用庫存。假設用完庫存才開新包，若填開封期限則取較短的可用期間，未填只看到期日。用量無條件捨去至整單位，整包實付除以預計用掉的單位數即為實際單位成本。','muted');
     node(how,'p','這是購買成本估算。開封期限請依包裝確認，過去用量不代表適合的用量，不要為避免浪費而增加用量。','muted');
     el.replaceChildren(host);
@@ -177,12 +179,18 @@
         say('各地基準不同。單日數字無法判定長期風險或個人安全性。');
       }
     }
-    if (fields.slice(6).some(([key])=>d[key]!==undefined)) {
+    if (fields.slice(7).some(([key])=>d[key]!==undefined)) {
       say(!knownTotal || limitMg === undefined || unitLimit === undefined ?
         '部分用量、含量或上限未知，無法完整核對。此處不判定安全性。' :
         '比對僅涵蓋填寫的項目，不代表使用安全。');
     }
-    if (used30 === 0) say('近 30 天用量為零，先不買可避免囤積。','warn');
+    const period = d.daysWanted ?? 30;
+    const need = period === 0 || used30 === 0 ? 0 :
+      used30 === undefined || stock === undefined ? null :
+      Math.max(0, Number(BigInt(period) * BigInt(used30) / 30n) - stock);
+    if (need === 0) say((used30 === 0 ? '近 30 天用量為零。' :
+      '按過去用量，現有庫存足夠這 '+period+' 天。')+'先不買，補貨 0 包，支出 NT$0。','warn');
+    else if (need !== null) say('按過去用量，未來 '+period+' 天扣掉庫存後，還缺 '+need+' 單位。','kicker');
     if (!same) { say('請確認兩包為同品規後，再用同一筆使用紀錄比較。'); return null; }
     if (![a,b].every(p=>Number.isSafeInteger(p?.qty) && p.qty > 0 &&
         Number.isFinite(p.price) && p.price > 0)) {
@@ -217,7 +225,24 @@
         (actual < 0 ? 'A' : 'B')+' 包的實際單位成本較低。';
     }
     say(headline,'kicker');
-    return {aUsed:A.used,bUsed:B.used,aEffective:A.effective,bEffective:B.effective,headline};
+    let purchase;
+    if (need === 0) purchase = {cost:0, label:'先不買，補貨 0 包', detail:'本期預估無缺口。'};
+    else {
+      const eligible = [{pack:a,key:'A',used:A.used},{pack:b,key:'B',used:B.used}]
+        .filter(r=>r.used>=need).sort((x,y)=>x.pack.price-y.pack.price || x.pack.qty-y.pack.qty);
+      if (eligible.length) {
+        const {pack,key} = eligible[0];
+        const tied = eligible[1]?.pack.price === pack.price;
+        purchase = {cost:pack.price, label:(tied ? 'A、B 單包同價' : key+' 一包')+' · '+money(pack.price),
+          detail:'未來 '+period+' 天還缺 '+need+' 單位。'+key+' 一包可補足，本期餘 '+(pack.qty-need)+' 單位。'+
+            (eligible.length===1 ? '另一款一包不足，請另核對多包實付。' : tied ? '同價先看小包。' : '兩款各買一包比較，這筆支出較低。')};
+        say('只看能補足的一包方案，'+purchase.label+'。'+purchase.detail);
+      } else {
+        purchase = {cost:null,label:'單包都補不足',detail:'本期缺 '+need+' 單位，另查足量總價與效期。單次折扣不能重複計入。'};
+        say(purchase.detail,'warn');
+      }
+    }
+    return {aUsed:A.used,bUsed:B.used,aEffective:A.effective,bEffective:B.effective,headline,need,period,purchase};
   }
   window.habit = {mount,set,get:()=>({...data}),refresh,validate,example};
 })();

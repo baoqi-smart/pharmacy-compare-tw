@@ -67,6 +67,11 @@ function history(d){
  $('pastWaste').innerHTML='<p class="hint">'+safe(text)+'</p>'+recent.map(r=>line(new Date(r.ts).toLocaleDateString('zh-TW'),'剩 '+r.left+' / '+r.qty+' 粒')).join('');
  return count>=2?text:'';
 }
+function parityCap(price,usedA,usedB){
+ const cents=Math.round(price*100);
+ if(cents/100===price)return Number(BigInt(cents)*BigInt(usedB)/BigInt(usedA))/100;
+ return Math.floor(price*usedB*100/usedA)/100;
+}
 function hero(title,lead,info){
  const html='<div class="hero" aria-live="polite"><small>'+safe(title)+'</small><div class="big">'+safe(lead)+'</div><p>'+safe(info)+'</p></div>';
  $('topResult').innerHTML=$('summary').innerHTML=html;
@@ -98,14 +103,14 @@ function render(){
  if(!c){hero('同款尚未確認','先分開看單價','規格有差異時，不直接推算替換後能省多少。')}
  else{
   const diff=c.actualCashDifference;
-  body+='<div class="dash"><h2>至少買足 '+a.qty+' 粒</h2>'+line('A 一包',cash(a.price))+line('B '+c.buyBPacks+' 包，多 '+c.leftover+' 粒',cash(c.buyBTotal))+'<p class="insight">'+(!diff?'兩款結帳金額相同':'選 B 結帳'+(diff<0?'多付':'少付')+' '+cash(Math.abs(diff)))+'</p></div>';
+  if(!warning)body+='<div class="dash"><h2>只看包裝，買足 '+a.qty+' 粒</h2>'+line('A 一包',cash(a.price))+line('B '+c.buyBPacks+' 包，多 '+c.leftover+' 粒',cash(c.buyBTotal))+(c.buyBPacks>1?'<p class="hint">假設 B 每包同價。限用一次的促銷或整單運費，請依購物車總價與總粒數重新填寫。</p>':'')+'<p class="insight">'+(!diff?'兩款結帳金額相同':'選 B 結帳'+(diff<0?'多付':'少付')+' '+cash(Math.abs(diff)))+'</p></div>';
   if(h?.aUsed&&h?.bUsed){
-   const cap=h.aEffective*h.bUsed;
+   const cap=parityCap(a.price,h.aUsed,h.bUsed);
    body+='<div class="dash"><h2>到期前真正用得到的成本</h2>'+line('A 用掉 '+h.aUsed+' 粒',cash(h.aEffective)+'／粒')+line('B 用掉 '+h.bUsed+' 粒',cash(h.bEffective)+'／粒');
-   if(!warning)body+=line('B 與 A 打平的整包價',cash(cap))+'<p class="insight">'+(b.price>cap+1e-8?'B 至少還要降 '+cash(b.price-cap)+'，每粒使用成本才追得上 A。':'以預計用量計，B 每粒成本不高於 A。')+'</p><p class="hint">打平價 ＝ A 每粒使用成本 × B 預計用掉的粒數。價格門檻與商家願意折讓的金額分開算。</p>';
-   const others=window.offers.get().filter(r=>r.confirmed&&r.qty===a.qty).map(r=>r.price+r.extra);
+   if(!warning)body+=line('B 與 A 打平的整包價',cash(cap))+'<p class="insight">'+(b.price>cap+1e-8?'B 至少還要降 '+cash(b.price-cap)+'，每粒使用成本才追得上 A。':'以預計用量計，B 每粒成本不高於 A。')+'</p><p class="hint">打平價 ＝ A 每粒使用成本 × B 預計用掉的粒數，向下取到分。價格門檻與商家願意折讓的金額分開算。</p>';
+   const others=window.offers.get().filter(r=>r.confirmed&&r.qty===a.qty).map(r=>Math.round((r.price+r.extra)*100)/100);
    if(!warning&&others.length&&Math.min(...others)<a.price){
-     const best=Math.min(...others),limit=best*h.bUsed/h.aUsed;
+     const best=Math.min(...others),limit=parityCap(best,h.aUsed,h.bUsed);
      body+=line('若同包 A 買到 '+cash(best),'B 打平價 '+cash(limit))+'<p class="hint">假設另家 A 包到期日、開封期限及使用條件都一樣。請先核對效期，再拿這個價格談。</p>';
    }
    body+='</div>';
@@ -113,7 +118,9 @@ function render(){
    hero('計入效期、庫存與近 30 天用量',same?'兩包每粒成本相同':(h.aEffective<h.bEffective?'A':'B')+' 包實際較省','A 每粒 '+cash(h.aEffective)+'，B 每粒 '+cash(h.bEffective)+'。預估 A 剩 '+(a.qty-h.aUsed)+' 粒，B 剩 '+(b.qty-h.bUsed)+' 粒。');
   }else hero('只看標示單價',!c.unitGap?'兩包每粒同價':'B 每粒'+(c.unitGap>0?'便宜 ':'貴 ')+pct(Math.abs(c.savingPct)),'A 每粒 '+cash(result.a.unitPrice)+'，B 每粒 '+cash(result.b.unitPrice)+'。再填效期與用量，看能否用完。');
  }
- if(warning)hero('先暫緩購買',h&&!h.aUsed&&!h.bUsed?'兩包都用不到':'請先核對用量與效期',warning);
+ if(h?.need===0)hero('本期庫存盤點','先不買 · 支出 $0',warning||h.purchase.detail);
+ else if(warning)hero('先暫緩購買',h&&!h.aUsed&&!h.bUsed?'兩包都用不到':'請先核對用量與效期',warning);
+ else if(h?.purchase)hero('本期缺口 · 各款限看一包',h.purchase.label,h.purchase.detail);
  if(past)body='<p class="error">'+safe(past)+'</p>'+body;
  $('details').innerHTML=body
 }

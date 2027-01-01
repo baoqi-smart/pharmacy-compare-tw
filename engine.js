@@ -20,13 +20,18 @@ function retail({a,b,match,costLow,costHigh}){
   const A=pack(a),B=pack(b);
   if(match==='same')requireValue(A.mg===B.mg,'每單位含量不同，請改選「成分相近」或核對標示。');
   const packs=Math.ceil(A.qty/B.qty);
+  // Keep checkout amounts in integer cents even when fractional unit prices repeat.
+  const ac=Math.round(A.price*100),bc=Math.round(B.price*100);
+  const exact=ac/100===A.price && bc/100===B.price;
+  if(match==='same')requireValue(Number.isSafeInteger(Math.round(B.price*100)*packs),'整筆金額超出精確計算範圍。');
+  const tie=exact && BigInt(ac)*BigInt(B.qty)===BigInt(bc)*BigInt(A.qty);
   const comparison=match==='same'?{
-    equivalentB:B.unitPrice*A.qty, unitGap:A.unitPrice-B.unitPrice,
-    savingPct:(1-B.unitPrice/A.unitPrice)*100,
-    buyBPacks:packs,buyBTotal:packs*B.price,leftover:packs*B.qty-A.qty,
-    actualCashDifference:A.price-packs*B.price
+    equivalentB:B.unitPrice*A.qty, unitGap:tie?0:A.unitPrice-B.unitPrice,
+    savingPct:tie?0:(1-B.unitPrice/A.unitPrice)*100,
+    buyBPacks:packs,buyBTotal:exact?bc*packs/100:packs*B.price,leftover:packs*B.qty-A.qty,
+    actualCashDifference:exact?(ac-bc*packs)/100:A.price-packs*B.price
   }:null;
   const scenario=costLow===undefined&&costHigh===undefined?null:estimate(A.price,costLow,costHigh);
-  return {a:A,b:B,match,comparison,scenario,note:comparison?'同品依使用者確認，整包支出以至少買足 A 的數量計算。':'分列單價，不推論可替代性或可省金額。'};
+  return {a:A,b:B,match,comparison,scenario,note:comparison?'同品依使用者確認，整包支出以至少買足 A 的數量計算。多包試算假設每包皆同價，限用一次的折扣請以整筆實付另算。':'分列單價，不推論可替代性或可省金額。'};
 }
 if(typeof module!=='undefined')module.exports={retail};

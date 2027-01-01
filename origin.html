@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f3b">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>藥價透視｜原料產地與購買約定</title>
+<style>
+:root{--ink:#123532;--deep:#123f3b;--mint:#b2f0cb;--sub:#4e6963;--accent:#096856;--edge:#d3e0da;--tint:#ddf5e9}
+*{box-sizing:border-box}
+body{margin:0;background:#f0f5f2;color:var(--ink);font:15px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1100px,94%);margin:auto}
+header,footer,.row,.brand{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--edge)}
+a{color:var(--accent);text-underline-offset:4px}
+nav a,.brand{text-decoration:none;font-weight:700}
+.brand{font-size:20px;color:var(--ink);gap:9px}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--deep)}
+.mark:before{content:'';width:7px;height:20px;border:2px solid var(--mint);border-radius:10px;transform:rotate(42deg);background:linear-gradient(var(--mint) 50%,transparent 50%)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.04em;line-height:1.3}
+h2{font-size:19px;display:flex;align-items:center;gap:9px}
+h2 span{font-size:13px;color:var(--accent);background:var(--tint);padding:3px 9px;border-radius:9px}
+small,.note,footer{font-size:13px;color:var(--sub)}
+.intro{margin:23px 0 18px}
+.intro p{color:var(--sub);margin-top:5px}
+.layout,.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stack,section,fieldset{display:grid;gap:14px;min-width:0}
+section{background:#fff;border:1px solid var(--edge);padding:21px;border-radius:19px;box-shadow:0 2px 5px #123f3b04}
+fieldset{border:0;margin:0;background:#f4f8f6;border-radius:12px;padding:13px;gap:10px}
+fieldset+fieldset{margin-top:12px}
+label{display:block;font-size:14px;font-weight:600;min-width:0}
+input,select,textarea,button{font:inherit;color:inherit;background:#fff;border:1px solid #bfcfc7;border-radius:10px;padding:9px 11px;min-height:44px}
+input,select,textarea{display:block;width:100%;font-size:16px;margin-top:5px;font-weight:400;min-width:0}
+textarea{resize:vertical;line-height:1.65}
+input[type=checkbox]{accent-color:var(--accent);height:20px;min-height:0;width:20px;margin:2px 0 0;flex-shrink:0}
+.check{display:flex;align-items:flex-start;gap:9px}
+:focus-visible{outline:3px solid #4f9d88;outline-offset:2px}
+button{cursor:pointer;color:var(--accent);font-weight:700}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}
+button:hover{box-shadow:inset 0 0 0 2px var(--deep)}
+button.remove{min-height:38px;font-size:14px;background:transparent;padding:4px 10px}
+button:disabled{opacity:.45;cursor:default}
+.hero{color:white;background:var(--deep);border:0;gap:12px}
+.hero h2,.hero small{color:var(--mint)}
+.hero h2{font-size:15px}
+.hero strong{font-size:25px;line-height:1.3}
+.hero p,.box,.warn{overflow-wrap:anywhere;white-space:pre-line}
+.track{display:flex;gap:6px;flex-wrap:wrap}
+.track span{border-radius:8px;background:#ffffff15;padding:4px 10px;font-size:14px}
+.box,.warn{background:var(--tint);padding:13px;border-radius:11px;font-size:14px}
+.warn{background:#fff1db;color:#714211}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1 0 auto}
+footer{padding:22px 0 35px}
+#paper,[hidden]{display:none}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}main,header,footer{max-width:620px}section{padding:17px}.stack{display:contents}.hero{grid-row:1}nav{font-size:14px}.pair{gap:10px}}
+@media(max-width:440px){.pair{grid-template-columns:minmax(0,1fr)}.intro{margin:18px 2px 14px}header{padding:12px 0}.brand{font-size:18px}nav{gap:10px!important}section{padding:15px}fieldset{padding:11px}}
+@media print{@page{margin:18mm}body{background:white;color:black}header,main,footer{display:none}#paper{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:11pt/1.65 system-ui,sans-serif;margin:0}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>藥價透視</a><nav class="row"><a href="./index.html">回比價</a><a href="./overseas.html">海外比價 →</a></nav></header>
+<main>
+<div class="intro"><h1>這一批的原料，來自哪裡？</h1><p>把產地、批號和證明一起問清楚，再和店家或製造商約定交付條件。適用保健食品與一般商品，不做藥品替換判斷。</p></div>
+<div class="layout">
+<div class="stack">
+<section>
+<h2><span>01</span>先核對成品與分裝</h2>
+<label>品名與規格<input id="item" maxlength="140" placeholder="例　葉黃素 10 mg，60 粒裝"></label>
+<div class="pair">
+<label>成品批號或序號<input id="lot" maxlength="70" placeholder="見瓶底或外盒"></label>
+<label>製造商<input id="maker" maxlength="90" placeholder="與經銷商分開填"></label>
+<label>標示的成品原產地<input id="finished" maxlength="60" placeholder="國家或地區，未知可留空"></label>
+<label>分裝或包裝地<input id="pack" maxlength="60" placeholder="國家或地區，未知可留空"></label>
+</div>
+<label>成品與包裝的查證依據<input id="proof" maxlength="150" placeholder="例　批號照片、製造商書面回覆與日期"></label>
+<p class="note">成品標示無法單獨證明每一項原料的產地。品牌、條碼、代理商地址和出貨地也不能代替原料證明。</p>
+</section>
+<section>
+<h2><span>02</span>逐項追溯原料</h2>
+<p class="note">主成分、複方子成分、賦形劑、膠囊殼或零件各填一列。製造地與上游原料來源不同時，請拆列。來源混合且含中國大陸時選「含中國大陸」。</p>
+<div id="rows"></div>
+<button type="button" id="add">＋ 新增一項原料或零件</button>
+<label class="check"><input type="checkbox" id="complete">我已按本批完整清單逐項列入，含複方內的原料與輔料。</label>
+<label class="check box"><input type="checkbox" id="exclude">在購買草案中要求排除中國大陸來源的原料與零件，交由雙方確認。</label>
+<p class="note">這項偏好只看原料來源。成品與分裝地另記，來源未知就先請對方補證。</p>
+</section>
+<section>
+<h2><span>03</span>用原料行情問價</h2>
+<p class="note">可選填。比較同一原料的兩筆行情。先將純度、等級、採購量、稅運及幣別換算至相同基準。每件用量要填實際原料重，不能用有效成分含量代替。</p>
+<label>原料、規格與比價基準<input id="material" maxlength="140" placeholder="例　同濃度萃取粉、同等級、同採購量、含運"></label>
+<label>每件成品的原料用量（克）<input id="grams" type="number" min="0" max="100000000" step="any" inputmode="decimal" placeholder="整件或整盒的總克數"></label>
+<div class="pair">
+<label>其他產地（元／公斤）<input id="other" type="number" min="0" max="100000000" step="any" inputmode="decimal" placeholder="新台幣"></label>
+<label>中國大陸（元／公斤）<input id="china" type="number" min="0" max="100000000" step="any" inputmode="decimal" placeholder="新台幣"></label>
+</div>
+<label>其他產地、報價來源與日期<input id="refA" maxlength="140" placeholder="國家、供應商或價單、日期"></label>
+<label>中國大陸報價來源與日期<input id="refB" maxlength="140" placeholder="供應商或價單、日期"></label>
+<label class="check"><input type="checkbox" id="checked">我已核對兩筆行情的規格與計價基準。</label>
+<div id="anchor" class="box" aria-live="polite"></div>
+</section>
+</div>
+<div class="stack">
+<section class="hero" aria-live="polite">
+<h2>本批原料核對</h2>
+<strong id="state"></strong>
+<div class="track"><span id="total"></span><span id="unresolved"></span><span id="cn"></span></div>
+<p id="next"></p>
+<small>依你填寫的資料整理，未驗證文件真偽。未知不代表任何特定產地。</small>
+</section>
+<section>
+<h2><span>04</span>擬定購買條件</h2>
+<div class="pair">
+<label>買方<input id="buyer" maxlength="70" placeholder="可列印後再填"></label>
+<label>賣方身分<select id="role"><option>店家</option><option>製造商直售</option></select></label>
+</div>
+<label>賣方名稱與聯絡方式<input id="seller" maxlength="140" placeholder="請填實際交易對象"></label>
+<div class="pair">
+<label>數量與單位<input id="qty" maxlength="45" placeholder="例　2 盒"></label>
+<label>含稅運總價（新台幣元）<input id="price" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal"></label>
+<label>預定交付日<input type="date" id="delivery"></label>
+<label>補正期限（日曆天）<input type="number" id="days" min="1" max="365" step="1" inputmode="numeric" placeholder="雙方議定"></label>
+</div>
+<label>其他約定<textarea rows="2" id="notes" maxlength="700" placeholder="例　取樣驗證方式、文件格式、退換費用分擔"></textarea></label>
+<p class="note">先請賣方確認能否按批提供資料，再決定是否購買。雙方可直接修改下方條文，確認後各自留存。製造商另行出具的證明可作為附件。</p>
+</section>
+<section>
+<div class="row"><h2><span>05</span>購買約定與驗收單</h2><button type="button" id="regen">依欄位重建</button></div>
+<p id="notice" class="warn" hidden></p>
+<label>可直接編輯，列印與下載以此處文字為準<textarea id="draft" rows="16" spellcheck="false"></textarea></label>
+<div class="actions"><button type="button" id="save" class="primary">下載文字檔</button><button type="button" id="print">列印或存成 PDF</button></div>
+<p class="note">資料只留在目前頁面，不會自動上傳或寄出。若要保留修改，請關閉前先下載。行情試算獨立於約定書。</p>
+</section>
+<section>
+<h2>查閱台灣標示規範</h2>
+<p>食品可先看終產品的原產地定義。一般商品可核對原產地與主要成分或材料等標示項目。逐批原料證明與排除條件另由雙方商定。</p>
+<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0040003#art_12" target="_blank" rel="noopener noreferrer">食品安全衛生管理法施行細則 第 12 條 ↗</a>
+<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=J0080011#art_6" target="_blank" rel="noopener noreferrer">商品標示法 第 6 條 ↗</a>
+</section>
+</div>
+</div>
+</main>
+<footer><span>寶淇智慧科技　·　藥價透視　·　本機試算</span><a href="https://github.com/baoqi-smart/pharmacy-compare-tw" target="_blank" rel="noopener noreferrer">AGPL-3.0-only　原始碼 ↗</a></footer>
+<pre id="paper"></pre>
+<template id="part">
+<fieldset>
+<div class="row"><b></b><button type="button" class="remove">移除</button></div>
+<label>原料或零件名稱<input class="name" maxlength="90" placeholder="例　膠囊殼／明膠"></label>
+<div class="pair">
+<label>來源判定<select class="origin"><option value="?">未知或待確認</option><option value="cn">含中國大陸</option><option value="other">其他已知產地</option></select></label>
+<label>國家或地區明細<input class="country" maxlength="100" placeholder="例　日本、加拿大"></label>
+</div>
+<label>原料批號、來源證明與成品對應資料<input class="evidence" maxlength="190" placeholder="例　原料批號、供應商產地聲明編號、批次對照表"></label>
+</fieldset>
+</template>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim(), has=id=>$(id).checked;
+const tx=(id,s)=>{$(id).textContent=s};
+const fmt=n=>n.toLocaleString('zh-TW',{maximumFractionDigits:6});
+const money=n=>n>0&&n<.000001?'不到 0.000001 元':fmt(n)+' 元';
+const empty='____________';
+const num=id=>val(id)&&$(id).validity.valid?Number(val(id)):NaN;
+function getParts(){
+ return Array.from($('rows').children,el=>{
+  const read=k=>el.querySelector('.'+k).value.trim();
+  const name=read('name'),country=read('country'),evidence=read('evidence'),origin=read('origin');
+  const conflict=origin==='other'&&/(中國|中国|大陸|大陆|\b(?:china|cn|prc)\b|未知|不明|待查|待確認)/i.test(country);
+  const china=origin==='cn';
+  const known=china||(origin==='other'&&country&&!conflict);
+  const place=china?'含中國大陸'+(country?'（'+country+'）':''):known?country:'待查'+(country?'（'+country+'）':'');
+  return {name,place,evidence,china,missing:!name||!known||!evidence};
+ });
+}
+function status(rows){
+ const pending=rows.filter(r=>r.missing).length,china=rows.filter(r=>r.china).length;
+ const checks=[];
+ if(!val('lot'))checks.push('核對成品批號');
+ if(!has('complete'))checks.push('確認完整原料清單');
+ if(pending)checks.push('補齊原料名稱、來源與批次證明');
+ const clash=has('exclude')&&china>0;
+ tx('state',clash?'與排除條件衝突':checks.length?'還有資料待查':'已填齊，請核對正本');
+ tx('total','共 '+rows.length+' 項');tx('unresolved','資料待補 '+pending+' 項');tx('cn','含中國大陸 '+china+' 項');
+ tx('next',clash?'請另詢符合條件的批次，交付前重新核對。':checks.length?'下一步，'+checks.join('、')+'。':has('exclude')?'請賣方逐項確認排除條件，附上本批來源證明。':'請逐項核對交付批號與原料文件，再由雙方確認。');
+}
+function anchor(){
+ const a=num('other'),b=num('china'),g=num('grams');
+ if(![a,b,g].every(n=>n>0&&Number.isFinite(n)))return '填入每件用量與兩筆正數行情，換算一件商品的原料金額差。';
+ const delta=Math.abs(a-b)*g/1000;
+ const calc='每件原料試算　其他產地 '+money(a*g/1000)+'，中國大陸 '+money(b*g/1000)+'。\n'+(a===b?'兩者相同。':'中國大陸行情每件'+(b<a?'低 ':'高 ')+money(delta)+'。')+'以每公斤差額 × '+fmt(g)+' 克 ÷ 1,000 換算。';
+ const caveat='原料行情無法證明本批進價、毛利或可折讓金額，也不是同條件的成品報價。';
+ if(!has('checked')||!val('refA')||!val('refB')||!val('material'))return calc+'\n請先填妥規格、兩邊的來源與日期，並核對計價基準。\n'+caveat;
+ const scope=has('exclude')?'我仍要求排除中國大陸來源原料，該行情只供討論。':'我想維持原來的產地與規格。';
+ return calc+'\n'+caveat+'\n\n可這樣問\n「'+val('material')+'，其他產地行情每公斤 '+money(a)+'（'+val('refA')+'），中國大陸為 '+money(b)+'（'+val('refB')+'）。'+scope+'能否說明來源、檢驗和製造費用如何影響售價，並提供符合條件的含運優惠價？」';
+}
+function agreement(rows){
+ const fill=id=>val(id)||empty;
+ const limit=Number.isFinite(num('days'))?val('days'):empty;
+ return [
+ '商品購買約定與批次驗收單｜雙方確認用',
+ '買方　'+fill('buyer'),
+ '賣方（'+val('role')+'）　'+fill('seller'),
+ '品名與規格　'+fill('item'),
+ '數量　'+fill('qty')+'　含稅運總價　新台幣 '+(Number.isFinite(num('price'))?fmt(num('price')):empty)+' 元',
+ '交付日期　'+fill('delivery'),
+ '',
+ '一、交付批次與產地',
+ '製造商　'+fill('maker')+'　成品批號　'+fill('lot'),
+ '成品原產地　'+(val('finished')||'待查')+'　分裝或包裝地　'+(val('pack')||'待查'),
+ '查證依據　'+(val('proof')||'待補'),
+ '原料清單　'+(has('complete')?'買方已勾選列全，請賣方複核':'待補或待賣方核實'),
+ ...rows.map((r,i)=>(i+1)+'. '+(r.name||empty)+'｜來源　'+r.place+'\n   原料批號及對應證明　'+(r.evidence||'待補')),
+ '',
+ '二、雙方擬議的來源要求',
+ has('exclude')?'本批商品不得使用來源為中國大陸的原料、複方子原料、添加物、賦形劑、膠囊殼或零件，混合來源含中國大陸者亦排除。此條件僅及原料與零件，另有約定者載於下方。':'本批依雙方確認的來源清單交付，未另指定排除地區。',
+ ...(has('exclude')&&rows.some(r=>r.china)?['目前清單含排除來源，請先另選批次並更新本單。']:[]),
+ '賣方於交付前提供完整原料清單與來源文件，包含供應商或製造商產地聲明、原料批號與成品批號對照。資料不明、相互矛盾或不符約定時，先暫緩驗收。更換來源或批次須先提供新資料並取得買方書面同意。',
+ '',
+ '三、不符約定時的處理方式',
+ '買方以可留存方式通知賣方並指明差異。賣方於收到通知後 '+limit+' 個日曆天內補正文件或更換為符合約定的商品。屆期仍未補正或無法更換時，雙方約定由賣方收回不符商品、負擔退運費並退還該部分已收價款。',
+ '其他約定　'+fill('notes'),
+ '',
+ '四、到貨驗收',
+ '□ 品名、數量、成品批號一致　□ 原料清單完整',
+ '□ 各項產地證明可對應本批　□ 符合雙方約定',
+ '附件編號及日期　'+empty+'　驗收日　'+empty,
+ '差異、補正期限及結果　'+empty,
+ '',
+ '以上內容由買賣雙方確認後各留一份。',
+ '買方簽認　'+empty+'　日期　'+empty,
+ '賣方簽認　'+empty+'　日期　'+empty,
+ '製造商提供的批次證明或簽認（如有）　'+empty
+ ].join('\n');
+}
+const draft=$('draft');
+let baseline='';
+function sync(){
+ const edited=draft.value!==baseline;
+ const outdated=edited&&baseline!==agreement(getParts());
+ $('notice').hidden=!edited;
+ tx('notice',outdated?'上方欄位有變動，已保留你的手改內容。請手動更新文字，或按「依欄位重建」覆蓋手改內容。':'已保留你的手改內容，後續欄位調整不會自動覆蓋。');
+ $('save').disabled=$('print').disabled=!draft.value.trim();
+ tx('paper',draft.value);
+}
+function update(force=false){
+ const rows=getParts();
+ status(rows);
+ tx('anchor',anchor());
+ if(force||draft.value===baseline){baseline=agreement(rows);draft.value=baseline}
+ sync();
+}
+function renumber(){
+ Array.from($('rows').children).forEach((el,i)=>{
+  el.querySelector('b').textContent='項目 '+(i+1);
+  const remove=el.querySelector('.remove');
+  remove.disabled=$('rows').children.length===1;
+  remove.setAttribute('aria-label','移除項目 '+(i+1));
+ });
+ $('add').disabled=$('rows').children.length>=100;
+ update();
+}
+function add(focus){
+ const el=$('part').content.firstElementChild.cloneNode(true);
+ $('rows').append(el);
+ el.querySelector('.remove').onclick=()=>{
+  if(Array.from(el.querySelectorAll('input')).some(n=>n.value)&&!confirm('移除這項原料及其證明資料？'))return;
+  el.remove();renumber();
+ };
+ renumber();
+ if(focus)el.querySelector('input').focus();
+}
+$('add').onclick=()=>add(true);
+$('regen').onclick=()=>{
+ if(draft.value!==baseline&&!confirm('以目前的欄位重建全文？這會取代手動編輯的文字。'))return;
+ update(true);
+};
+$('save').onclick=()=>{
+ const link=document.createElement('a');
+ link.download='商品購買約定與批次驗收單.txt';
+ link.href=URL.createObjectURL(new Blob(['\uFEFF',draft.value],{type:'text/plain;charset=utf-8'}));
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+$('print').onclick=()=>{sync();window.print()};
+document.addEventListener('input',e=>e.target===draft?sync():update());
+add(false);
+})();
+</script>
+</body></html>

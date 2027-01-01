@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123f3b">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>補貨提醒｜藥價透視</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123532;--a:#096856;--edge:#d3e0da;--sub:#4e6963;--tint:#ddf5e9}
+body{margin:0;background:#f0f5f2;color:var(--ink);font:15px/1.55 system-ui,"PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1050px;margin:auto;padding:0 20px}
+header,.row,.brand,nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{min-height:76px;border-bottom:1px solid var(--edge)}
+a{color:var(--a);text-underline-offset:3px}
+header a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 0}
+.brand{font-size:21px;font-weight:800;color:var(--ink)}
+.mark{position:relative;width:34px;height:34px;border-radius:10px;background:#123f3b}
+.mark:before,.mark:after{content:"";position:absolute}
+.mark:before{width:6px;height:20px;left:12px;top:5px;transform:rotate(42deg);border:2px solid #b2f0cb;background:linear-gradient(#b2f0cb 50%,transparent 50%);border-radius:8px}
+.mark:after{width:4px;height:4px;left:6px;top:23px;background:#b2f0cb;border-radius:50%}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4vw,36px);margin-top:22px}
+h2,h3{font-size:18px}
+p,label,small,footer{font-size:13px;color:var(--sub)}
+p{margin-top:6px}
+button,input{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:10px;background:white;min-height:44px;padding:8px 10px}
+button{cursor:pointer;font-size:14px;font-weight:600}
+button:hover{background:var(--tint)}
+.primary{color:white;background:var(--a);border-color:var(--a)}
+.primary:hover{background:#123f3b}
+label{display:block;margin-top:12px;min-width:0}
+input{display:block;width:100%;margin-top:4px;font-size:16px;min-width:0}
+input[type=date]{appearance:none;-webkit-appearance:none}
+:focus-visible{outline:3px solid #da8829;outline-offset:2px}
+.layout,.pair{display:grid;gap:18px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+.layout{margin:20px auto 28px}
+.pair{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+form,article,.blank{border:1px solid var(--edge);border-radius:18px;padding:18px;background:white;overflow-wrap:anywhere}
+section>h2{margin:6px 0 12px}
+.actions{margin-top:14px;gap:8px}
+#preview{background:#123f3b;color:#bcf4d1;padding:12px 14px;border-radius:12px;font-weight:600;margin-top:14px}
+#error,.warn{color:#8b4208}
+article{margin-bottom:10px}
+b{display:block;color:var(--a);margin-top:8px}
+small{display:inline-block;padding:4px 9px;background:var(--tint);border-radius:10px;color:var(--a)}
+footer{padding-top:18px;padding-bottom:calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--edge)}
+@media(max-width:720px){.layout{grid-template-columns:minmax(0,1fr)}header,main,footer{padding-inline:14px}form,article{padding:15px}header{min-height:66px}.brand{font-size:18px;gap:6px}}
+@media(max-width:375px){.pair{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>藥價透視</a><nav><a href="./index.html">回比價</a><a href="./market.html">歷史價格 ↗</a></nav></header>
+<main>
+<h1>用完前 7 天，提醒我比價</h1>
+<p>用家中保健食品的實際消耗量估算庫存。先盤點，確實有需要再補貨。</p>
+<div class="layout">
+<form id="entry" autocomplete="off">
+<div class="row"><h2 id="mode">新增庫存</h2><button type="button" id="example">試填範例</button></div>
+<label>品名或代稱<input required maxlength="55" id="name" placeholder="例如早餐穀粉"></label>
+<div class="pair">
+<label>盤點時剩幾份<input required type="number" min="0" max="1000000" step="1" inputmode="numeric" id="stock" placeholder="可填 0"></label>
+<label>近 30 天實際用掉幾份<input required type="number" min="0" max="1000000" step="1" inputmode="numeric" id="used" placeholder="可填 0"></label>
+</div>
+<p>一份可代表一包、一粒等，兩欄使用相同單位。不同效期請先按批次盤點，同品項勿重複計入用量。</p>
+<div class="pair">
+<label>盤點日<input required type="date" id="start" min="1900-01-01"></label>
+<label>最早有效期限<input type="date" id="end" min="1900-01-01" max="9999-12-30"></label>
+</div>
+<p>填入包裝與開封後期限中較早的一天。尚未確認可留空，先暫停補貨提醒。</p>
+<label>自訂標記（選填）<input maxlength="35" id="tag" placeholder="例如廚房第二格"></label>
+<div id="preview" role="status"></div>
+<div class="actions"><button id="save" class="primary">儲存在本機</button><button type="button" id="reset">清空表單</button></div>
+<p id="error" role="alert"></p>
+<p>預估可用天數＝剩餘份數 × 30 ÷ 近 30 天用量，無條件進位。從盤點日算起，這些天數結束後的第一天為缺貨日。只估庫存，不建議用量。</p>
+</form>
+<section>
+<h2 id="count">我的庫存</h2>
+<div id="list"></div>
+<p>下載 .ics 後，請匯入行事曆並確認通知已開啟。行程在預估缺貨前 7 天，設定當地上午 9 點提醒，實際通知依行事曆設定。此頁不會主動推播。</p>
+<p>行程含品名，可能隨行事曆同步。更改或刪除庫存後，請自行移除舊行程並重新匯入。</p>
+</section>
+</div></main>
+<footer><div class="row"><span>寶淇智慧科技 · 藥價透視 · AGPL-3.0-only</span>
+<a href="https://github.com/baoqi-smart/pharmacy-compare-tw/blob/main/refill.html" rel="noopener noreferrer" target="_blank">檢視原始碼 ↗</a></div><p>資料僅存在這個瀏覽器，不會上傳。清除網站資料或結束私密瀏覽可能使紀錄消失。</p></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), key='pharmacy-compare-tw-refill-v1', day=86400000;
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/day};
+const date=x=>new Date(x*day).toISOString().slice(0,10);
+const num=x=>Date.parse(x+'T00:00:00Z')/day;
+const okDate=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&x>='1900-01-01'&&x<='9999-12-30'&&Number.isInteger(num(x))&&date(num(x))===x;
+const amount=x=>Number.isInteger(x)&&x>=0&&x<=1000000;
+const valid=i=>i&&typeof i.name==='string'&&i.name.trim()&&i.name.length<=55&&typeof i.tag==='string'&&i.tag.length<=35&&amount(i.stock)&&amount(i.used)&&okDate(i.start)&&(i.end===''||okDate(i.end));
+const fields=['name','stock','used','start','end','tag'];
+let items=[],editing='',raw=null,broken=false;
+function plan(i,t=today()){
+ if(!valid(i)||num(i.start)>t)return {msg:'請填品名、非負整數份數和盤點日，日期不可晚於今天。'};
+ if(!i.used)return {msg:'近 30 天沒有消耗，先不補貨。'};
+ if(!i.stock)return {msg:'盤點時已無庫存，先確認是否仍有需求。'};
+ if(!i.end)return {msg:'先確認有效期限，再安排提醒。'};
+ if(num(i.end)<t)return {msg:'已過效期，請重新盤點可用庫存。'};
+ const out=num(i.start)+Math.ceil(i.stock*30/i.used), due=out-7;
+ if(out>num(i.end)+1)return {msg:'可能在用完前到期，先核對庫存，暫不補貨。'};
+ if(out<=t)return {msg:'已到預估缺貨日，請先重新盤點。'};
+ const prefix='預估 '+date(out)+' 缺貨';
+ if(due<t)return {msg:prefix+'，距今 '+(out-t)+' 天。已過提醒日，今天可先盤點。'};
+ return {due,out,msg:prefix+'，'+(due===t?'今天':date(due))+' 提醒比價。'};
+}
+function read(){
+ const i={};
+ for(const k of fields)i[k]=['stock','used'].includes(k)?$(k).valueAsNumber:$(k).value.trim();
+ return i;
+}
+function preview(){$('preview').textContent=plan(read()).msg}
+function edit(i){
+ editing=i?.id||'';
+ $('mode').textContent=editing?'更新庫存':'新增庫存';
+ $('save').textContent=editing?'儲存變更':'儲存在本機';
+ for(const k of fields)$(k).value=i?i[k]:k==='start'?date(today()):'';
+ $('start').max=date(today());preview();
+}
+function commit(next){
+ if(broken)return false;
+ try{
+  if(localStorage.getItem(key)!==raw){$('error').textContent='其他分頁已變更紀錄，請重新載入後再操作。';return false}
+  const data=JSON.stringify(next);
+  localStorage.setItem(key,data);raw=data;items=next;$('error').textContent='';edit();render();return true;
+ }catch{$('error').textContent='瀏覽器無法儲存，變更尚未寫入。請檢查網站儲存空間。';return false}
+}
+function add(box,tag,s,cls=''){
+ const el=document.createElement(tag);el.textContent=s;el.className=cls;box.append(el);return el;
+}
+function render(){
+ const box=$('list');box.replaceChildren();
+ $('count').textContent='我的庫存 · '+items.length;
+ if(!items.length)add(box,'div','儲存第一筆庫存後，就能在這裡管理補貨日。','blank');
+ const rows=items.map(i=>({i,p:plan(i)})).sort((a,b)=>(a.p.due??Infinity)-(b.p.due??Infinity));
+ for(const {i,p} of rows){
+  const card=add(box,'article',''),head=add(card,'div','','row');
+  add(head,'h3',i.name);
+  if(i.tag)add(head,'small',i.tag);
+  add(card,'p',i.start+' 剩 '+i.stock+' 份 · 近 30 天用掉 '+i.used+' 份 · '+(i.end?'效期至 '+i.end:'效期未確認'));
+  add(card,'b',p.msg,p.due===undefined?'warn':'');
+  const row=add(card,'div','','actions');
+  if(p.due!==undefined)add(row,'button','下載提醒 .ics','primary').onclick=()=>download(i);
+  add(row,'button','更新盤點').onclick=()=>{edit(i);$('name').focus()};
+  add(row,'button','刪除').onclick=()=>{if(confirm('刪除「'+i.name+'」的本機紀錄？'))commit(items.filter(x=>x.id!==i.id))};
+ }
+}
+function fold(s){
+ let line='',n=0;
+ for(const c of s){
+  const b=new TextEncoder().encode(c).length;
+  if(n+b>75){line+='\r\n ';n=1}
+  line+=c;n+=b;
+ }
+ return line;
+}
+function calendar(i,p){
+ const title=i.name.replace(/[\x00-\x1f\x7f]/g,' ').replace(/[\\,;]/g,'\\$&');
+ const ymd=n=>date(n).replaceAll('-','');
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Baoqi//Replenish//ZH-TW','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+ 'UID:'+i.id+'@pharmacy-compare-tw','SEQUENCE:'+i.rev,'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+ 'DTSTART;VALUE=DATE:'+ymd(p.due),'DTEND;VALUE=DATE:'+ymd(p.due+1),'TRANSP:TRANSPARENT',
+ 'SUMMARY:盤點與比價｜'+title,'DESCRIPTION:預估 '+date(p.out)+' 缺貨，先查庫存與效期，有需要再補貨。',
+ 'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT9H','DESCRIPTION:盤點與比價｜'+title,'END:VALARM',
+ 'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+}
+function download(i){
+ const p=plan(i);
+ if(p.due===undefined){render();return}
+ const url=URL.createObjectURL(new Blob([calendar(i,p)],{type:'text/calendar;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='refill-'+date(p.due)+'.ics';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+$('entry').oninput=preview;
+$('entry').onsubmit=e=>{
+ e.preventDefault();
+ const i=read(),old=items.find(x=>x.id===editing);
+ if(!valid(i)||num(i.start)>today()){$('error').textContent='請檢查品名、份數與日期。';return}
+ i.id=old?old.id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+ i.rev=old?old.rev+1:0;
+ commit(old?items.map(x=>x.id===editing?i:x):[...items,i]);
+};
+$('reset').onclick=()=>edit();
+$('example').onclick=()=>edit({name:'示範穀粉',tag:'早餐櫃',stock:12,used:15,start:date(today()),end:date(today()+60)});
+try{
+ raw=localStorage.getItem(key);
+ const saved=raw===null?[]:JSON.parse(raw);
+ if(!Array.isArray(saved)||!saved.every(i=>valid(i)&&typeof i.id==='string'&&/^[a-z0-9-]{1,48}$/.test(i.id)&&Number.isSafeInteger(i.rev)&&i.rev>=0)||new Set(saved.map(i=>i.id)).size!==saved.length)throw Error();
+ items=saved;
+}catch{
+ broken=true;$('save').disabled=true;
+ $('error').textContent='無法讀取本機紀錄，已暫停儲存以保留原資料。可繼續試算。';
+}
+edit();render();
+function tick(){$('start').max=date(today());preview();render()}
+window.addEventListener('pageshow',tick);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+let last=today();
+setInterval(()=>{if(last!==today()){last=today();tick()}},60000);
+</script>
+</body></html>

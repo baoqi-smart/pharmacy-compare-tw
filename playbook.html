@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123f3b">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>促銷拆解｜藥價透視</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123532;--a:#096856;--edge:#d3e0da;--sub:#4e6963;--tint:#ddf5e9}
+body{margin:0;background:#f0f5f2;color:var(--ink);font:15px/1.55 system-ui,"PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1060px;margin:auto;padding:0 20px}
+header,.row,.brand,nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{min-height:76px;border-bottom:1px solid var(--edge)}
+a{color:var(--a);text-underline-offset:3px}
+header a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 0}
+.brand{font-size:21px;font-weight:800;color:var(--ink)}
+.mark{position:relative;width:34px;height:34px;border-radius:10px;background:#123f3b}
+.mark:before,.mark:after{content:"";position:absolute}
+.mark:before{width:6px;height:20px;left:12px;top:5px;transform:rotate(42deg);border:2px solid #b2f0cb;background:linear-gradient(#b2f0cb 50%,transparent 50%);border-radius:8px}
+.mark:after{width:4px;height:4px;left:6px;top:23px;background:#b2f0cb;border-radius:50%}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,4vw,36px);margin-top:21px}
+h2{font-size:18px}
+p,label,small,footer,details{font-size:13px;color:var(--sub)}
+p{margin:6px 0}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:10px;background:white;min-height:44px;padding:8px 10px}
+button{cursor:pointer;font-size:14px;font-weight:600}
+button:hover{background:var(--tint)}
+button[aria-pressed=true]{color:white;background:var(--a);border-color:var(--a)}
+label{display:block;margin-top:10px;min-width:0}
+input,select{display:block;width:100%;margin-top:4px;font-size:16px;min-width:0}
+select{font-weight:700}
+input[type=date]{appearance:none;-webkit-appearance:none}
+input[type=checkbox]{width:19px;height:19px;flex:none;min-height:0;accent-color:var(--a);margin:1px 0}
+:focus-visible{outline:3px solid #da8829;outline-offset:2px}
+.layout,#fields{display:grid;gap:18px;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}
+.layout{margin:20px auto 28px}
+#fields{gap:0 10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+section,article{border:1px solid var(--edge);border-radius:18px;padding:18px;background:white;overflow-wrap:anywhere}
+article{margin-bottom:13px}
+.actions{margin:14px 0 10px;gap:8px}
+.note{background:var(--tint);padding:13px;border-radius:12px}
+#result{background:#123f3b;color:#fff}
+#result p{color:#d5eae4}
+#result h2{font-size:clamp(24px,3vw,30px);line-height:1.3;margin:7px 0}
+#result small{color:#bcf4d1}
+#result .row{border-top:1px solid #43706a;margin-top:10px;padding-top:9px;font-size:14px}
+.check{display:flex;gap:8px}
+#ask{width:100%;border:0;background:#f0f6f3;border-radius:10px;font:inherit;padding:9px;margin:9px 0;resize:vertical;color:inherit}
+details{margin:14px 0}
+summary{font-weight:700;cursor:pointer;font-size:15px;color:var(--ink)}
+footer{padding-top:18px;padding-bottom:calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--edge)}
+@media(max-width:720px){.layout{grid-template-columns:minmax(0,1fr)}header,main,footer{padding-inline:14px}section,article{padding:15px}header{min-height:66px}.brand{font-size:18px;gap:6px}}
+@media(max-width:375px){#fields{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>藥價透視</a><nav><a href="./index.html">回比價</a><a href="./basket.html">整籃試算 ↗</a></nav></header>
+<main>
+<h1>優惠拿掉後，我要花多少？</h1>
+<p>先扣掉庫存，只比較本來就要買的東西。用不到就先不買，支出 NT$0。金額皆為含稅台幣。</p>
+<div class="layout">
+<section id="editor">
+<div class="row"><h2>拆解促銷</h2><div class="actions"><button id="example">試填範例</button><button id="clear">清空</button></div></div>
+<select id="kind" aria-label="促銷情境">
+<option value="pair">01　買一送一與原價</option>
+<option value="points">02　回饋點數與到期</option>
+<option value="addon">03　湊單免運與加購</option>
+<option value="renew">04　首期優惠與自動續訂</option>
+<option value="shrink">05　包裝縮量與小包</option>
+</select>
+<div class="actions"><button id="current" aria-pressed="true">已有案例與提醒</button><button id="future" aria-pressed="false">未來情境預演</button></div>
+<p id="story" class="note"></p>
+<p id="hint"></p><div id="fields"></div>
+<details open><summary>結帳前核對</summary>
+<label class="check"><input id="match" type="checkbox">已核對同款、相同需求、效期與庫存，兩方案都有足量現貨。</label>
+<label class="check"><input id="terms" type="checkbox"><span id="specific"></span></label>
+</details>
+<p>輸入自己的資料請先按「清空」。改動數字會重設勾選。未核對的低價可拿去問，成交前請保留條款和最後結帳畫面。</p>
+</section>
+<aside>
+<article id="result" aria-live="polite"><small id="state"></small><h2 id="headline"></h2>
+<div id="lines"></div><p id="detail"></p></article>
+<article><h2>帶著條件問店家</h2>
+<textarea id="ask" aria-label="可編輯的詢價草稿" rows="4"></textarea>
+<div class="row"><button id="copy">複製詢價文字</button><small id="status" role="status"></small></div>
+<p><a href="./basket.html">把加購、運費和折扣放進整籃比價 →</a></p>
+</article>
+<article><h2>官方資料</h2>
+<p><a href="https://www.ftc.gov.tw/internet/main/doc/docDetail.aspx?docid=17972&amp;uid=126" target="_blank" rel="noopener">公平會・買一送一實際售價案例</a></p>
+<p><a href="https://www.ftc.gov.tw/uploadDecision/f6838a6d-ba7d-4038-9f7f-f35148baa4bc.pdf#page=2" target="_blank" rel="noopener">公平會・原價標示處分書（PDF）</a></p>
+<p><a href="https://www.ftc.gov.tw/internet/main/doc/docDetail.aspx?docid=12231&amp;mid=600&amp;uid=165" target="_blank" rel="noopener">公平會・網路廣告與優惠限制</a></p>
+<p><a href="https://cpc.ey.gov.tw/Page/19DB1CDCA2F454A6/7683a61b-c9a6-4292-9c11-c7b701856499" target="_blank" rel="noopener">行政院消保會・信用卡紅利點數</a></p>
+<p><a href="https://cpc.ey.gov.tw/Page/8644AFB8F5DCB8A3/a6cad45f-8418-4c7b-b999-9f833c96ef11" target="_blank" rel="noopener">行政院消保會・取消 APP 訂閱</a></p>
+<p>官方資料僅說明各自案例或規則。預演均是假設，不能用來認定特定商家違法。</p></article>
+</aside></div></main>
+<footer class="row"><span>藥價透視 · 本機試算，不上傳或儲存 · AGPL-3.0-only</span>
+<a href="https://github.com/baoqi-smart/pharmacy-compare-tw/blob/main/playbook.html" target="_blank" rel="noopener">檢視原始碼 ↗</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),money=c=>'NT$'+(c/100).toLocaleString('zh-TW',{maximumFractionDigits:2});
+const today=()=>{const d=new Date();return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())).toISOString().slice(0,10)};
+const plus=n=>new Date(Date.parse(today())+n*86400000).toISOString().slice(0,10);
+const cases={
+pair:[
+'公平會曾處理單件原價 890 元、兩件標示「買一送一」卻收 1,299 元的案例。先查單件實售價，再看第二件要多付多少。',
+'假設限時組合只顯示高劃線價，另有平價單件可買。把劃線價拉高，觀察結帳差額是否改變。',
+'比較一組兩件。單買可重複同價，兩邊各加一次整單運費。劃線價只供核對。',
+'已查過單件實售、贈品規格、資格和運費。','請問只買一件的實售價與兩件組合各要付多少，第二件有哪些限制？',
+[['只需要幾件（0 至 2）',1,'n'],['單件劃線價',1200],['單件實售',600],['兩件組合價',850],['單買整單運費',60],['組合整單運費',0]]],
+points:[
+'消保會列出信用卡紅利的兌換用途。核對這次活動的使用範圍、有效期與折抵上限，分開看本次現金和下次折抵。',
+'假設回饋限下次滿額折抵，而且期限提前。把預計消費日移到到期後，檢查原先的優惠是否還成立。',
+'輸入整單含運總額。只計入原本就會消費、且已確認可抵的額度。日期不明則暫列零。',
+'已核對回饋入帳、適用項目、到期時刻、折抵上限與下次消費計畫。','請問不折抵下次回饋，這次最低實付多少？何時入點、到期，折抵有何限制？',
+[['無點數方案實付',480],['送點方案實付',550],['回饋面額（元）',100],['原訂消費可抵（元）',80],['為折抵另付費用',20],['點數最後可用日',plus(30),'d'],['預計折抵日',plus(14),'d']]],
+addon:[
+'公平會提醒網路廣告應清楚呈現優惠條件。湊單時對照移除加購前後的結帳總額。',
+'假設加入小物可免運，卻同時失去原本的折價券。調高失去的折扣，算出免運代價。',
+'兩種情況的主商品相同。加購若本來就要買，請到整籃試算一起比。',
+'已核對實際免運門檻、互斥折扣及加購物是否必要。','請分別列出不加購和加購後的商品、優惠與運費總額，哪些折扣會失效？',
+[['原購物車折後貨款',430],['原運費',60],['加購金額',75],['加購後運費',0],['失去的原折扣',20],['新增折扣',10]]],
+renew:[
+'消保會提醒 APP 訂閱可能自動續約。這裡把同樣的核對方法用於實體定期配送，合約內容以實際報價為準。',
+'假設首期免費，之後每期恢復原價，還有最低配送期數。增加綁約期數，查看額外支出。',
+'每期固定一包，同一比價期間。總期數取實需和合約最低期數中較高者。續期統一單價，另付費用只算一次。',
+'已核對續約價格、扣款日、最低期數、停止期限、取消費及退訂方式。','請列出首期、續期、每期含運總價、綁約期數、取消期限與所有額外費用。可以只買一次嗎？',
+[['本來需要幾包',2,'n'],['最少須收幾期',4,'n'],['單買一包含運',400],['首期含運',99],['每次續期含運',450],['另付費用合計',0]]],
+shrink:[
+'價格和數量都是網路廣告重要資訊。若只需少量，先核對每包實得數和買足需要的包數。',
+'假設外盒大小不變，內裝減量又降價。把新包的內容量調低，看看是否要多買一包。',
+'每包實付按可重複取得的同價填寫，運費各算一次。單次券請改用整籃試算。',
+'已核對每份規格、總份數、每包可用量、重複優惠與運費。','請問是否有更小包裝？請提供每包實得數、有效期限與只買所需數量的含運價。',
+[['實際需要幾份',30,'n'],['原包份數',30,'n'],['原包價格',300],['原包整單運費',0],['新包份數',24,'n'],['新包價格',260],['新包整單運費',0]]]};
+let demo=false,future=false,edited=false;
+const forecast={pair:[1,1800,500,850,60,0],points:[480,550,100,80,0,plus(7),plus(14)],addon:[430,60,35,0,50,10],renew:[2,6,400,0,450,0],shrink:[30,30,300,0,18,240,0]};
+const kind=()=>$('kind').value,info=()=>cases[kind()];
+function story(){
+ $('story').textContent=(future?'情境假設｜':'已有資料與核對方法｜')+info()[+future];
+ $('current').setAttribute('aria-pressed',!future);$('future').setAttribute('aria-pressed',future);
+}
+function load(sample){
+ demo=sample;edited=false;story();$('hint').textContent=info()[2];$('specific').textContent=info()[3];
+ $('fields').replaceChildren();
+ info()[5].forEach(([name,v,t],j)=>{
+  const label=document.createElement('label'),input=document.createElement('input');
+  label.textContent=name;input.id='v'+j;input.type=t==='d'?'date':'number';
+  if(t!=='d'){input.step=t?'1':'.01';input.min=0;input.inputMode=t?'numeric':'decimal'}
+  input.value=sample?(future?forecast[kind()][j]:v):'';label.append(input);$('fields').append(label);
+ });
+ reset();render();
+}
+function reset(){$('match').checked=$('terms').checked=false}
+function line(a,b){
+ const r=document.createElement('div'),k=document.createElement('span'),v=document.createElement('strong');
+ r.className='row';k.textContent=a;v.textContent=b;r.append(k,v);$('lines').append(r);
+}
+function check(ok,msg){if(!ok)throw Error(msg)}
+function calculate(k,values){
+ const [a,b,c,d,e,f,g]=values;
+ let x,y,detail='',names=['按需單買','促銷方案'];
+ if(['pair','renew','shrink'].includes(k)&&!a)return {x:0,y:0,zero:true,detail:'沒有購買需求，先不下新訂單。若已綁約請另查未付費用。'};
+ if(k==='pair'){
+  check(a<=2,'這裡只比較一組兩件。');
+  x=a*c+e;y=d+f;
+  line('組合比單件多付（含運）',money(y-c-e));
+  line('劃線價減單件實售',money(b-c));
+  detail='組合含運須在 '+money(x)+' 以內。'+(a===1?'多出的 1 件不抵現金。':'')+'劃線價不參與總額。';
+ }else if(k==='points'){
+  names=['無點數方案','送點方案'];x=a;y=b;
+  const usable=f&&g&&g>=today()&&g<=f?Math.min(c,d):0,net=Math.max(0,usable-e);
+  line('下次可能淨折抵',money(net));
+  line('若順利折抵，跨次淨成本',money(y-net));
+  detail=(usable?'折抵未實現前仍按本次實付比價。':'日期或額度不符，暫不計回饋。')+'送點方案需淨折抵 '+money(Math.max(0,y-x))+' 才不比另一方案貴。';
+ }else if(k==='addon'){
+  names=['不加購','加購後'];x=a+b;y=a+c+d+e-f;
+  check(y>=0,'折扣超過整筆金額，請核對條款。');
+  const cap=b-d-e+f;
+  detail=cap<0?'加購即使免費也無法打平。':'加購品最多 '+money(cap)+' 可打平，請另核對是否達標。';
+ }else if(k==='renew'){
+  check(b>=1,'請填至少 1 期，無綁約填 1。');
+  const n=Math.max(a,b),r=n-1;
+  names=['按需單買','訂閱全期'];x=a*c;y=d+r*e+f;
+  line('首期＋續期次數','1 ＋ '+r);line('額外收貨',n-a+' 包');line('續期小計',money(r*e));
+  detail=x<d+f?'首期和費用已超過單買總額。':r?'每次續期含運最多 '+money(Math.floor((x-d-f)/r))+' 可打平。':'只計首期，請確認能在續期前停止。';
+ }else{
+  check(b&&e,'兩款每包份數須大於零。');
+  const m=Math.ceil(a/b),n=Math.ceil(a/e);
+  names=['原包','新包'];x=m*c+d;y=n*f+g;
+  line('原包 × '+m+' 包','餘 '+(m*b-a)+' 份');line('新包 × '+n+' 包','餘 '+(n*e-a)+' 份');
+  detail=x<g?'新包運費已高於原包實付。':'新包每包最高 '+money(Math.floor((x-g)/n))+' 才能打平。';
+ }
+ return {x,y,detail,names};
+}
+function render(){
+ $('lines').replaceChildren();$('status').textContent='';
+ $('ask').value='您好，'+info()[4];
+ const valid=$('match').checked&&$('terms').checked;
+ $('state').textContent=[future?'假設預演':'條件試算',demo?'虛構範例':valid?'自行核對':'待核對・僅供詢價'].join(' · ');
+ try{
+  if(['pair','renew','shrink'].includes(kind())&&$('v0').valueAsNumber===0){
+   $('headline').textContent='先不買，支出 NT$0';$('detail').textContent='沒有購買需求，先不下新訂單。若已綁約請另查未付費用。';return;
+  }
+  const values=info()[5].map(([name,,t],j)=>{
+   const el=$('v'+j),v=el.valueAsNumber;
+   if(t==='d')return el.value;
+   check(Number.isFinite(v)&&v>=0&&(t?Number.isInteger(v)&&v<=10000:Math.round(v*100)/100===v&&v<=1e8),'請核對「'+name+'」，'+(t?'填 0 至 10,000 的整數。':'金額最多兩位小數，介於 0 至 1 億元。'));
+   return t?v:Math.round(v*100);
+  });
+  const {x,y,detail,names,zero}=calculate(kind(),values);
+  $('headline').textContent=zero?'先不買，支出 NT$0':x===y?'兩筆支出相同':names[+(x>y)]+'少付 '+money(Math.abs(x-y));
+  if(!zero){line(names[0],money(x));line(names[1],money(y))}
+  $('detail').textContent=detail;
+ }catch(err){$('headline').textContent='等待完整條件';$('detail').textContent=err.message}
+}
+$('kind').onchange=()=>load(demo);
+$('fields').oninput=()=>{edited=true;reset();render()};
+$('example').onclick=()=>load(true);$('clear').onclick=()=>load(false);
+$('terms').onchange=$('match').onchange=render;
+function scenario(value){
+ future=value;
+ if(demo&&!edited)load(true);
+ else{reset();story();render()}
+}
+$('current').onclick=()=>scenario(false);
+$('future').onclick=()=>scenario(true);
+$('ask').oninput=()=>{$('status').textContent=''};
+$('copy').onclick=async()=>{
+ const el=$('ask');
+ try{await navigator.clipboard.writeText(el.value);$('status').textContent='已複製，請自行確認後送出。'}
+ catch{el.focus();el.select();$('status').textContent='已選取，請手動複製。'}
+};
+load(true);
+</script></body></html>
