@@ -2,7 +2,7 @@
 
 [手機或電腦開啟比價](https://baoqi-smart.github.io/pharmacy-compare-tw/) · [供應商出貨核對](https://baoqi-smart.github.io/pharmacy-compare-tw/supply.html) · [取得離線版](https://github.com/baoqi-smart/pharmacy-compare-tw/releases/latest)
 
-v0.3.1 是保健食品與一般零售商品的開源試用版。免帳號、免安裝，所有範例皆為虛構。
+v0.3.2 是保健食品與一般零售商品的開源試用版。免帳號、免安裝，所有範例皆為虛構。
 
 ## 公開查價與大字模式
 
